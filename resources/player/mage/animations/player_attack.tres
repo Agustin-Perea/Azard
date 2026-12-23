@@ -534,3 +534,15 @@ tracks/70/keys = {
 "times": PackedFloat32Array(1.7333333)
 }
 tracks/70/use_blend = true
+tracks/71/type = "value"
+tracks/71/imported = false
+tracks/71/enabled = true
+tracks/71/path = NodePath("bro_rig/Skeleton3D/cuerpoModificado_001:material_overlay:shader_parameter/_Alpha")
+tracks/71/interp = 1
+tracks/71/loop_wrap = true
+tracks/71/keys = {
+"times": PackedFloat32Array(0.36666667, 0.6, 2.2, 2.6333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.986000046835, 1.0, 0.0]
+}

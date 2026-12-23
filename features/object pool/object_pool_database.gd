@@ -38,3 +38,22 @@ func reload()->void:
 func set_seed(rng_seed : int)->void:
 	master_seed = rng_seed
 	reload()
+
+
+func get_rng_states() -> Dictionary:
+	return {
+		"ball_pool": ball_pool_definition.get_rng_state(),
+		"bingo_chips": bingo_chips_constructor.get_rng_state(),
+		"passive_item_pool": passive_item_pool_definition.get_rng_state(),
+		"bet_group_item_pool": bet_group_item_pool_definition.get_rng_state(),
+	}
+	
+func apply_rng_states(states: Dictionary) -> void:
+	if states.has("ball_pool"):
+		ball_pool_definition.set_rng_state(int(states["ball_pool"]))
+	if states.has("bingo_chips"):
+		bingo_chips_constructor.set_rng_state(int(states["bingo_chips"]))
+	if states.has("passive_item_pool"):
+		passive_item_pool_definition.set_rng_state(int(states["passive_item_pool"]))
+	if states.has("bet_group_item_pool"):
+		bet_group_item_pool_definition.set_rng_state(int(states["bet_group_item_pool"]))

@@ -1,4 +1,45 @@
-<?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
-<svg width="800px" height="800px" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path fill-rule="evenodd" clip-rule="evenodd" d="M8 2.00002C6.0939 2.00002 4.34592 1.33466 2.97171 0.222656L1.71362 1.77739C2.40536 2.33714 3.17358 2.80659 4.00002 3.16765V12.8324C3.17358 13.1935 2.40536 13.6629 1.71362 14.2227L2.97171 15.7774C4.34592 14.6654 6.0939 14 8 14C9.9061 14 11.6541 14.6654 13.0283 15.7774L14.2864 14.2227C13.5947 13.6629 12.8264 13.1935 12 12.8324V3.16764C12.8264 2.80657 13.5947 2.33714 14.2864 1.77739L13.0283 0.222656C11.6541 1.33466 9.9061 2.00002 8 2.00002ZM10 3.79981C9.35366 3.93109 8.68477 4.00002 8 4.00002C7.31525 4.00002 6.64637 3.9311 6.00002 3.79982V12.2002C6.64637 12.069 7.31525 12 8 12C8.68477 12 9.35366 12.069 10 12.2002V3.79981Z" fill="#000000"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+
+<svg
+   width="800px"
+   height="800px"
+   viewBox="0 0 16 16"
+   fill="none"
+   version="1.1"
+   id="svg19813"
+   sodipodi:docname="gemini.svg"
+   inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs19817" />
+  <sodipodi:namedview
+     id="namedview19815"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     showgrid="false"
+     inkscape:zoom="0.7327394"
+     inkscape:cx="214.26444"
+     inkscape:cy="403.96354"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg19813" />
+  <path
+     fill-rule="evenodd"
+     clip-rule="evenodd"
+     d="m 8.0000003,2.2316554 c -1.8316153,0 -3.5112894,-0.6396732 -4.8317993,-1.70874729 L 1.9592734,2.0176203 c 0.6647089,0.5381403 1.4029091,0.9894668 2.1970543,1.3365878 v 9.2916339 c -0.7941452,0.34716 -1.5323454,0.798438 -2.1970543,1.336626 l 1.2089276,1.49468 c 1.3205099,-1.06907 3.000184,-1.708782 4.8317993,-1.708782 1.8316152,0 3.5113087,0.639712 4.8318087,1.708782 l 1.208937,-1.49468 C 13.376076,13.44428 12.637799,12.993002 11.843692,12.645842 V 3.3541985 C 12.637799,3.0070679 13.376076,2.5557606 14.040746,2.0176203 L 12.831809,0.52290811 C 11.511309,1.5919822 9.8316155,2.2316554 8.0000003,2.2316554 Z M 9.9218462,3.961963 C 9.3007633,4.0881748 8.6580115,4.1544437 8.0000003,4.1544437 c -0.657992,0 -1.3007342,-0.066259 -1.9218267,-0.1924711 v 8.0760764 c 0.6210925,-0.126135 1.2638347,-0.192471 1.9218267,-0.192471 0.6580112,0 1.300763,0.06634 1.9218459,0.192471 z"
+     fill="#000000"
+     id="path19811"
+     style="stroke:#ffffff;stroke-width:0.6;stroke-dasharray:none;stroke-opacity:1" />
 </svg>

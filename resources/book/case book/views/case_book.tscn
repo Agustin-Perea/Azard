@@ -28,6 +28,8 @@
 [ext_resource type="StyleBox" uid="uid://4gti6y8vdg41" path="res://resources/UI_Buttons/small_button_box_flat_pressed.tres" id="16_bn06s"]
 [ext_resource type="Resource" uid="uid://dpl2qnrglpn2y" path="res://features/zodiac_groups/definitions/Sun.tres" id="16_f3bd5"]
 [ext_resource type="StyleBox" uid="uid://b3psta2s7wsw8" path="res://resources/UI_Buttons/small_button_box_flat_hover.tres" id="17_vrjq5"]
+[ext_resource type="Material" uid="uid://8xw4tk38k04f" path="res://resources/environment/test/new_shader_material.tres" id="21_5t0xj"]
+[ext_resource type="Script" uid="uid://bqt412pv6i4lk" path="res://features/book/table/view/table_fields_controller.gd" id="23_jdo41"]
 [ext_resource type="Script" uid="uid://bgwqkgi6cd15p" path="res://resources/book/case book/views/life_canvas_listener.gd" id="28_7p26f"]
 [ext_resource type="PackedScene" uid="uid://cr828ygsutwmb" path="res://resources/potion/potion.glb" id="28_kuc72"]
 [ext_resource type="Script" uid="uid://bcpvv6ximypu" path="res://resources/book/case book/views/potion_control.gd" id="29_7p26f"]
@@ -60,6 +62,9 @@ corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5t0xj"]
+size = Vector2(0.765, 0.44)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qstwr"]
 size = Vector3(0.668, 0.1, 1.626)
@@ -293,7 +298,7 @@ text = "50
 font_size = 16
 
 [node name="bet_group_item" type="StaticBody3D" parent="left_cover" unique_id=1171857994]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.69363385, -0.06448646, -1.1622365)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.69363385, -0.023593321, -1.1622365)
 script = ExtResource("12_r7qgw")
 bet_group_item_data = ExtResource("13_r8kwq")
 
@@ -317,7 +322,7 @@ font_size = 16
 horizontal_alignment = 0
 
 [node name="bet_group_item2" type="StaticBody3D" parent="left_cover" unique_id=1283052759]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.46374306, -0.06448646, -1.1622365)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.46374306, -0.023593321, -1.1622365)
 script = ExtResource("12_r7qgw")
 bet_group_item_data = ExtResource("15_vrjq5")
 
@@ -341,12 +346,12 @@ font_size = 16
 horizontal_alignment = 0
 
 [node name="bet_group_item3" type="StaticBody3D" parent="left_cover" unique_id=1203579367]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.23626465, -0.06448646, -1.1622365)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.23626465, -0.023593321, -1.1622365)
 script = ExtResource("12_r7qgw")
 bet_group_item_data = ExtResource("16_f3bd5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="left_cover/bet_group_item3" unique_id=2070280946]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03195192)
+transform = Transform3D(0.9999964, 0.002323088, 0.0013165141, -0.0023231257, 0.9999973, 2.7193246e-05, -0.001316447, -3.0260913e-05, 0.99999917, 0, 0, 0.03195192)
 shape = SubResource("BoxShape3D_r7qgw")
 
 [node name="Sprite3D" type="Sprite3D" parent="left_cover/bet_group_item3" unique_id=1852476973]
@@ -419,11 +424,18 @@ theme_override_styles/pressed = ExtResource("16_bn06s")
 theme_override_styles/hover = ExtResource("17_vrjq5")
 text = "Buy"
 
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="left_cover" unique_id=1694404124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46996248, -0.027278483, -1.199096)
+material_override = ExtResource("21_5t0xj")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_5t0xj")
+
 [node name="bottom_cover" type="MeshInstance3D" parent="." unique_id=1793716634]
 mesh = ExtResource("2_skb3x")
 
 [node name="right_cover" type="MeshInstance3D" parent="." unique_id=925397820]
 mesh = ExtResource("3_0f6lf")
+script = ExtResource("23_jdo41")
 
 [node name="SBTable" type="StaticBody3D" parent="right_cover" unique_id=1863299191 groups=["table_container"]]
 physics_interpolation_mode = 1
@@ -679,7 +691,7 @@ text = "Curar"
 font_size = 15
 
 [node name="FeedBack_Message" type="Label3D" parent="right_cover/Potion" unique_id=343716755]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.3776209, 0.0074950755, -0.73457783)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.3776209, 0.05159512, -0.73457783)
 text = "20% (0 PV)"
 font_size = 18
 

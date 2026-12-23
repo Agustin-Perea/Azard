@@ -17,6 +17,7 @@ func set_seed(master_seed : int)->void:
 	pool_seed = master_seed
 	rng = RandomNumberGenerator.new()
 	rng.seed = hash(pool_seed)
+	
 	calculate_total_weight()
 	
 func get_random_ball() -> BallRuntimeState:
@@ -36,3 +37,8 @@ func get_random_ball() -> BallRuntimeState:
 	#deberia ver la probabilidad de que tenga nivel y demas
 	return random_ball
 	
+func get_rng_state() -> int:
+	return rng.state
+
+func set_rng_state(state: int) -> void:
+	rng.state = state

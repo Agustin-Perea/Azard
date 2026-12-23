@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b7p7ujtipq47e"]
+
+[ext_resource type="Texture2D" uid="uid://cnh6taw4ai4yh" path="res://resources/environment/tutorial/BarScene_test_PaletaBar.png" id="1_2ogk2"]
+
+[resource]
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+disable_ambient_light = true
+disable_fog = true
+disable_specular_occlusion = true
+albedo_texture = ExtResource("1_2ogk2")
+texture_filter = 0
+disable_receive_shadows = true

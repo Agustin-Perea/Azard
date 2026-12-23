@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://di66ngq5c2ox2" path="res://resources/environment/test/EntornoArena.glb" id="1_ncg0x"]
 [ext_resource type="Script" uid="uid://d132v2qp2fqu7" path="res://features/camera/camera_container.gd" id="2_d00sj"]
+[ext_resource type="PackedScene" uid="uid://pv4tkdlup8hf" path="res://resources/environment/test/TestEnvironmentEvent.glb" id="2_iwufc"]
 [ext_resource type="Script" uid="uid://bkkwhauk12crs" path="res://features/camera/virtual_camera.gd" id="3_iwufc"]
 [ext_resource type="Script" uid="uid://drht1ab2f5obc" path="res://features/combat/controllers/turn_based_combat/combat_manager.gd" id="4_rxvrv"]
 [ext_resource type="Script" uid="uid://cigvuflhblnyd" path="res://features/combat/controllers/combat state machine/combat_state_machine.gd" id="5_t82or"]
@@ -55,6 +56,10 @@ mesh = SubResource("PlaneMesh_b6bnk")
 
 [node name="EntornoArena" parent="Environment" unique_id=1168665643 instance=ExtResource("1_ncg0x")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.1361115, 8.76)
+visible = false
+
+[node name="TestEnvironmentEvent" parent="Environment" unique_id=32247054 instance=ExtResource("2_iwufc")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 15.95)
 
 [node name="CameraContainer" type="Node3D" parent="." unique_id=1252865407 node_paths=PackedStringArray("selected_camera")]
 script = ExtResource("2_d00sj")

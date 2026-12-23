@@ -34,3 +34,10 @@ func get_random_item() -> PassiveItemDefinition:
 			return item
 				
 	return all_items.back() # Fallback por si acaso
+
+
+func get_rng_state() -> int:
+	return rng.state
+
+func set_rng_state(state: int) -> void:
+	rng.state = state

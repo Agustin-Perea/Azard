@@ -27,6 +27,7 @@ var persistent_drag : bool = false
 var pending_drop := false
 var last_dragged : MoveableElement
 
+signal drop_completed(node: MoveableElement)
 
 
 func _physics_process(delta: float) -> void:
@@ -69,7 +70,9 @@ func _process(delta: float) -> void:
 	if dropping:
 		if current.distance_to(desired_target) < 0.01:
 			dragged.global_position = desired_target
+			var finished_node := dragged
 			_force_reset_drag()
+			drop_completed.emit(finished_node)
 
 
 func _force_reset_drag() -> void:

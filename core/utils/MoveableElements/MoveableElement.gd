@@ -32,7 +32,6 @@ func stop_drag()->void:
 #
 #primer click
 func on_press() -> void:
-	
 	#DragService.deassign_dragged()
 	DragService.start_drag(self)#deberia mandarse a si mismo
 

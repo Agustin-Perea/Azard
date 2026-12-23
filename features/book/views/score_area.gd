@@ -29,6 +29,7 @@ var posiciones_iniciales = {}
 
 var player_stats : StatsComponent
 @onready var Life_bar : Sprite3D = $"../LifeView"
+@onready var health_viewport : SubViewport = $"../SubViewport"
 @onready var health_progress_bar : ProgressBar = $"../SubViewport/ProgressBar"
 @onready var shield_rect : ColorRect = $"../SubViewport/ColorRect"
 @onready var shield_icon : Sprite3D = $"../ShieldIcon"
@@ -113,6 +114,10 @@ func _on_health_changed()->void:
 		shield_icon.visible = false
 		shield_text.visible = false
 
+	# La barra solo existe en este SubViewport. Pedimos un render cuando
+	# cambian vida/escudo y evitamos renderizarlo en todos los frames.
+	health_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+
 func on_shield_added(shield_added : int)->void:
 	
 	EventManager.add_event(EventManager.QueueType.GAME, 
@@ -121,7 +126,7 @@ func on_shield_added(shield_added : int)->void:
 		"action": func():
 			local_shield += shield_added
 			_on_health_changed()
-			player_stats.health_changed.emit()
+			
 			return true
 	}))
 	BookEventBus.popuptext.emit(shield_icon.global_position,str("+",shield_added))
@@ -135,7 +140,7 @@ func on_health_added(health_added : int)->void:
 		"action": func():
 			local_pv += health_added
 			_on_health_changed()
-			player_stats.health_changed.emit()
+			
 			return true
 	}))
 	BookEventBus.popuptext.emit(info.global_position,str("+",health_added))

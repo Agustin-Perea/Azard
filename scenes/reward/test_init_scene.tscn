@@ -1,0 +1,739 @@
+[gd_scene format=3 uid="uid://cviqsw8ti8iba"]
+
+[ext_resource type="Script" uid="uid://3ptmbn3sip5m" path="res://features/events/controllers/tutorial_scene_flow.gd" id="1_vtbtr"]
+[ext_resource type="Script" uid="uid://ceicjyiridtaf" path="res://features/events/views/dialogue_layout.gd" id="3_yjqff"]
+[ext_resource type="Script" uid="uid://d132v2qp2fqu7" path="res://features/camera/camera_container.gd" id="4_2ltf6"]
+[ext_resource type="Script" uid="uid://oq6wgcjw1wth" path="res://features/events/controllers/event_scene_spawner.gd" id="4_58rju"]
+[ext_resource type="Texture2D" uid="uid://bugn2h6jrqhue" path="res://resources/materials/imported textures/kenney_particle-pack/PNG (Transparent)/star_08.png" id="5_58rju"]
+[ext_resource type="Script" uid="uid://bkkwhauk12crs" path="res://features/camera/virtual_camera.gd" id="5_uqfgm"]
+[ext_resource type="Script" uid="uid://dxmitgr74synu" path="res://features/events/controllers/event_animation_actor.gd" id="5_vhftq"]
+[ext_resource type="Script" uid="uid://xb1vg0gb3vpk" path="res://features/events/controllers/event_scene_bindings.gd" id="6_q78nd"]
+[ext_resource type="Script" uid="uid://ct7o682wwdhjl" path="res://features/events/controllers/game_event_controller.gd" id="7_2ltf6"]
+[ext_resource type="Script" uid="uid://rl8y65uku0j2" path="res://scenes/reward/tutorial_Actor.gd" id="7_uqfgm"]
+[ext_resource type="Resource" uid="uid://c63jnr2rhkpfi" path="res://features/events/definition/TestEvent/tutorial_event.tres" id="8_uqfgm"]
+[ext_resource type="PackedScene" uid="uid://cghi4q5snug7s" path="res://resources/environment/tutorial/BarScene_test.glb" id="10_58rju"]
+[ext_resource type="ArrayMesh" uid="uid://5i82qe001w1x" path="res://resources/environment/tutorial/ascencion_draw_book/left_page_draw.res" id="10_tpg77"]
+[ext_resource type="ArrayMesh" uid="uid://cklwrfiyjf336" path="res://resources/environment/tutorial/ascencion_draw_book/right_page_draw.res" id="11_qlcvm"]
+[ext_resource type="PackedScene" uid="uid://cycti3vjw3uol" path="res://resources/environment/tutorial/blank_book.glb" id="11_vhftq"]
+[ext_resource type="PackedScene" uid="uid://c6pqi2bvwyc8a" path="res://resources/environment/tutorial/blank_book_closed.glb" id="14_uqfgm"]
+
+[sub_resource type="Environment" id="Environment_58rju"]
+background_mode = 1
+ambient_light_source = 1
+reflected_light_source = 1
+
+[sub_resource type="Gradient" id="Gradient_jcorw"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.6834734, 1)
+colors = PackedColorArray(0, 0, 0, 0.73333335, 0, 0, 0, 0.6509804, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wk8it"]
+gradient = SubResource("Gradient_jcorw")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tpg77"]
+bg_color = Color(0.072842635, 0.072842635, 0.072842635, 0.5921569)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+expand_margin_left = 30.0
+expand_margin_right = 30.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qlcvm"]
+bg_color = Color(0, 0, 0, 0.627451)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+expand_margin_left = 30.0
+expand_margin_right = 30.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kngkg"]
+bg_color = Color(0.1728327, 0.17283267, 0.17283267, 0.49411765)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+expand_margin_left = 30.0
+expand_margin_right = 30.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_twtup"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_noqgx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ct5jt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ym82p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6h2rk"]
+
+[sub_resource type="Shader" id="Shader_2ltf6"]
+code = "shader_type spatial;
+render_mode unshaded, depth_draw_never, blend_mix, shadows_disabled, specular_disabled, fog_disabled;
+
+// ============================================================
+//  ESTRELLA TITILANTE
+// ============================================================
+group_uniforms Star;
+// Los colores configurables permiten teñir el exterior y el núcleo por separado.
+uniform vec4 star_color : source_color = vec4(1., 1., 1., 1.);
+uniform vec4 core_color : source_color = vec4(1., 1., 1., 1.);
+uniform float scale : hint_range(0.1, 10000.0, 0.1) = 7500;
+uniform float circle_ratio : hint_range(0.0, 100.0, 0.1) = 0.;
+uniform float decay_magnitude : hint_range(0.0, 1.0, 0.01) = 0.1;
+uniform float rotate_speed : hint_range(-1000, 1000, 0.01) = 1;
+uniform float time_speed : hint_range(-1000, 1000, 0.01) = 1;
+uniform float frequency_base : hint_range(0.0, 10.0, 0.01) = 1.;
+uniform float frequency_disturbance_scale : hint_range(0.0, 10.0, 0.01) = 0.;
+uniform bool stop_shine = false;
+uniform float star_detail_x : hint_range(0.0001, 1.0, 0.0001) = 0.001;
+uniform float star_detail_y : hint_range(0.0001, 1.0, 0.0001) = 0.001;
+// Nuevo parámetro para controlar qué tan opaca/sólida es la estrella
+uniform float alpha_boost : hint_range(1.0, 10.0, 0.1) = 2.5;
+
+// ------------------------------------------------------------
+// Funciones estrella
+// ------------------------------------------------------------
+float onedx(float x) {
+	if (x + 1. - 1. == 0.) {
+		return 1.;
+	} else {
+		return 1. / x;
+	}
+}
+float onedx2(float x) {
+	return onedx(x) * onedx(x);
+}
+float getBetaW(float x, float f, float size) {
+	return size * x * PI / f;
+}
+float getBetaH(float y, float f, float size) {
+	return size * y * PI / f;
+}
+float getI(vec2 uv, float f, vec2 SIZE) {
+	return onedx2(getBetaW(uv.x, f, SIZE.x)) * onedx2(getBetaH(uv.y, f, SIZE.y));
+}
+vec2 rotate(vec2 uv, float addtheta) {
+	float theta = atan(uv.y, uv.x) + addtheta;
+	float r = length(uv);
+	return vec2(r * cos(theta), r * sin(theta));
+}
+
+void fragment() {
+	// ---------- Estrella ----------
+	vec2 st = rotate((UV - 0.5) * scale, TIME * rotate_speed);
+	float r0 = length(st);
+	st = st * pow(r0, circle_ratio);
+
+	float time = TIME * time_speed;
+	float f = frequency_base + frequency_disturbance_scale * (3. * sin(time) + 2. * cos(time * 4.) + 6. * sin(time * 2.) + 1. * sin(time * 3.));
+	f = stop_shine ? frequency_base : f;
+
+	float L = distance(UV, st);
+	float M = exp(-L * L * decay_magnitude * decay_magnitude / scale);
+	M = M < 0.05 ? 0. : M;
+
+	vec2 star_detail = vec2(star_detail_x, star_detail_y);
+	
+	// La intensidad controla el alpha; el RGB no se usa para reconstruir negro.
+	float star_intensity = clamp(getI(st, f, star_detail) * M * alpha_boost, 0.0, 1.0);
+	float core_mask = smoothstep(0.55, 0.85, star_intensity);
+	vec3 star_rgb = mix(star_color.rgb, core_color.rgb, core_mask);
+	float star_alpha = star_intensity * star_color.a;
+
+	// ---------- Salida ----------
+	if (star_alpha < 0.005) {
+		discard;
+	}
+	ALBEDO = star_rgb;
+	ALPHA = star_alpha;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vhftq"]
+render_priority = 0
+shader = SubResource("Shader_2ltf6")
+shader_parameter/star_color = Color(1, 1, 1, 1)
+shader_parameter/core_color = Color(1, 1, 1, 1)
+shader_parameter/scale = 7500.0
+shader_parameter/circle_ratio = 0.0
+shader_parameter/decay_magnitude = 0.0499999988824
+shader_parameter/rotate_speed = -0.1000223497647994
+shader_parameter/time_speed = 1.0
+shader_parameter/frequency_base = 0.67999998480064
+shader_parameter/frequency_disturbance_scale = 0.02999999932944
+shader_parameter/stop_shine = false
+shader_parameter/star_detail_x = 0.001
+shader_parameter/star_detail_y = 0.001
+shader_parameter/alpha_boost = 2.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wk8it"]
+transparency = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_uqfgm"]
+size = Vector2(2.665, 2.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uqfgm"]
+transparency = 1
+
+[sub_resource type="Animation" id="Animation_tpg77"]
+resource_name = "MountainAppear"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BlackCourtain:material_override:albedo_color")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(2.8284266, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BlackCourtain:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("blank_book/right_cover_001/Sprite3D:material_override:shader_parameter/star_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("blank_book/right_cover_001/Sprite3D:material_override:shader_parameter/core_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_uqfgm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("blank_book/right_cover_001:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("blank_book/left_cover_001:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("blank_book_closed:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("blank_book:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BlackCourtainBar:material_override:albedo_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("blank_book_closed:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.7265508, 2.636614, -0.91861725)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("blank_book_closed:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.5707964, 0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("BlackCourtainBar:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.7433445, 2.8427367, -1.2158778)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("BlackCourtain:material_override:albedo_color")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("BlackCourtain:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../BarScene_test:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("blank_book/right_cover_001/Sprite3D:material_override:shader_parameter/star_color")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("blank_book/right_cover_001/Sprite3D:material_override:shader_parameter/core_color")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wk8it"]
+resource_name = "tutoriañ_book_close"
+length = 4.5000033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("blank_book/right_cover_001:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 1.5707964)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("blank_book/left_cover_001:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -1.5707964)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("blank_book_closed:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("blank_book:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BlackCourtainBar:material_override:albedo_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(3, 4.5000005),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("blank_book_closed:position")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.6333333, 1.7, 2.6666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.7265508, 2.636614, -0.91861725), Vector3(-1.857, 2.612, -0.729), Vector3(-1.727, 2.637, -0.989)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("blank_book_closed:rotation")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.6333333, 1.7, 2.6666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1.5707964, 0, 0), Vector3(1.2548918, 1.5707964, 0), Vector3(1.5707964, 3.1415927, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("BlackCourtainBar:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(2.6666667, 2.8666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.7433445, 2.8427367, -1.2158778), Vector3(-1.743, 2.828, -1.001)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("BlackCourtain:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../BarScene_test:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(2.88),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tpg77"]
+_data = {
+&"MountainAppear": SubResource("Animation_tpg77"),
+&"RESET": SubResource("Animation_uqfgm"),
+&"tutorial_book_close": SubResource("Animation_wk8it")
+}
+
+[node name="TutorialScene" type="Node3D" unique_id=536595362]
+script = ExtResource("1_vtbtr")
+
+[node name="Environment" type="Node" parent="." unique_id=1416635751]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1431979176]
+environment = SubResource("Environment_58rju")
+
+[node name="CameraContainer2" type="Node" parent="." unique_id=1151069770 node_paths=PackedStringArray("selected_camera")]
+script = ExtResource("4_2ltf6")
+selected_camera = NodePath("ShineCamera")
+modo_cinematico_activo = true
+
+[node name="VirtualCamera" type="Camera3D" parent="CameraContainer2" unique_id=989042977]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5973144, 2.8762217, -0.6110998)
+current = true
+fov = 45.0
+script = ExtResource("5_uqfgm")
+max_angle = 1.0
+
+[node name="ShineCamera" type="Camera3D" parent="CameraContainer2" unique_id=2023093139]
+physics_interpolation_mode = 2
+transform = Transform3D(1, -6.352747e-22, 6.352747e-22, 6.352747e-22, 1, 1.0658141e-14, -6.352747e-22, -1.0658141e-14, 1, -1.5931777, 2.5020971, -0.63636255)
+fov = 45.0
+
+[node name="BarCamera" type="Camera3D" parent="CameraContainer2" unique_id=1937892389]
+physics_interpolation_mode = 2
+transform = Transform3D(0.79854095, -0.19795813, 0.56845844, -2.9771325e-08, 0.94437635, 0.32886663, -0.6019406, -0.26261348, 0.75412315, 0.36791766, 2.570982, 1.2634684)
+fov = 45.0
+
+[node name="BarCameraOtherAngle" type="Camera3D" parent="CameraContainer2" unique_id=1331218498]
+physics_interpolation_mode = 2
+transform = Transform3D(0.7884834, 0.10257216, 0.6064429, -6.012323e-09, 0.98599607, -0.16676877, -0.61505616, 0.13149439, 0.7774415, -0.1721605, 1.204449, 1.0255773)
+fov = 45.0
+
+[node name="BookCamera" type="Camera3D" parent="CameraContainer2" unique_id=327646753]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 1.0658141e-14, 0, -1.0658141e-14, 1, -1.7265508, 2.3928857, -0.17066729)
+fov = 45.0
+
+[node name="UI" type="Node" parent="." unique_id=1351686986]
+
+[node name="DialogueLayout" type="Node" parent="UI" unique_id=978971875]
+
+[node name="Control" type="Control" parent="UI/DialogueLayout" unique_id=643491719]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_yjqff")
+
+[node name="TextureRect" type="TextureRect" parent="UI/DialogueLayout/Control" unique_id=1303980800]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -271.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_wk8it")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI/DialogueLayout/Control" unique_id=79357428]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 144.0
+offset_top = -183.0
+offset_right = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/normal_font_size = 47
+bbcode_enabled = true
+text = "si ves esto hay un bug [img=%48x%48]res://resources/zodiac/icons/sun.svg[/img]"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="feedback_text_label" type="RichTextLabel" parent="UI/DialogueLayout/Control" unique_id=698243769]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -104.0
+offset_right = 64.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DialogueLayout/Control" unique_id=371425831]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -319.0
+offset_top = -358.0
+offset_right = -69.0
+offset_bottom = -258.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="ButtonOption" type="Button" parent="UI/DialogueLayout/Control/VBoxContainer" unique_id=1923149793]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_tpg77")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qlcvm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kngkg")
+text = "buttonnnnnn"
+
+[node name="ButtonNext" type="Button" parent="UI/DialogueLayout/Control" unique_id=1392236936]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -323.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxEmpty_twtup")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_noqgx")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ct5jt")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ym82p")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6h2rk")
+
+[node name="Timer" type="Timer" parent="UI/DialogueLayout/Control" unique_id=390773671]
+
+[node name="Stage" type="Node3D" parent="." unique_id=1169750494]
+
+[node name="EventSceneSpawner" type="Node" parent="." unique_id=110857747 node_paths=PackedStringArray("spawn_parent", "scene_bindings")]
+script = ExtResource("4_58rju")
+spawn_parent = NodePath("../Stage")
+scene_bindings = NodePath("../EventSceneBindings")
+
+[node name="Actor" type="Node" parent="." unique_id=465333793]
+script = ExtResource("5_vhftq")
+
+[node name="book" type="Node3D" parent="Actor" unique_id=524977127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.376, 0.002)
+script = ExtResource("7_uqfgm")
+
+[node name="blank_book" parent="Actor/book" unique_id=1871823419 instance=ExtResource("11_vhftq")]
+transform = Transform3D(0.14999999, 0, 0, 0, -6.556708e-09, -0.14999999, 0, 0.14999999, -6.556708e-09, -1.7265508, 2.636614, -0.91861725)
+
+[node name="right_cover_001" parent="Actor/book/blank_book" index="0" unique_id=1144235916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="Actor/book/blank_book/right_cover_001" index="0" unique_id=1952324487]
+physics_interpolation_mode = 2
+transform = Transform3D(0.13333334, -4.440892e-16, 4.440892e-16, -4.440892e-16, -5.828187e-09, 0.13333334, -4.4408905e-16, -0.13333334, -5.828187e-09, 0.8282423, 0.109339714, -1.3889799)
+material_override = SubResource("ShaderMaterial_vhftq")
+cast_shadow = 0
+gi_mode = 0
+pixel_size = 0.015
+texture = ExtResource("5_58rju")
+
+[node name="right_draw" type="MeshInstance3D" parent="Actor/book/blank_book/right_cover_001" index="1" unique_id=276577165]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 5.684342e-15, 0, -5.684342e-15, 1.6, 0, 0, 0)
+mesh = ExtResource("11_qlcvm")
+
+[node name="left_cover_001" parent="Actor/book/blank_book" index="1" unique_id=725565847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="left_draw" type="MeshInstance3D" parent="Actor/book/blank_book/left_cover_001" index="0" unique_id=805075112]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
+mesh = ExtResource("10_tpg77")
+
+[node name="blank_book_closed" parent="Actor/book" unique_id=717749425 instance=ExtResource("14_uqfgm")]
+transform = Transform3D(0.14999998, 0, 0, 0, -6.556707e-09, -0.14999999, 0, 0.14999998, -6.556708e-09, -1.7265508, 2.636614, -0.91861725)
+visible = false
+
+[node name="BlackCourtain" type="MeshInstance3D" parent="Actor/book" unique_id=96557181]
+transform = Transform3D(1, 0, 0, 0, 1, 3.5527137e-15, 0, -3.5527137e-15, 1, -1.7433444, 2.8427362, -0.91802037)
+material_override = SubResource("StandardMaterial3D_wk8it")
+mesh = SubResource("QuadMesh_uqfgm")
+
+[node name="BlackCourtainBar" type="MeshInstance3D" parent="Actor/book" unique_id=4587280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7433445, 2.8427367, -1.2158778)
+material_override = SubResource("StandardMaterial3D_uqfgm")
+mesh = SubResource("QuadMesh_uqfgm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Actor/book" unique_id=728555021]
+libraries/ = SubResource("AnimationLibrary_tpg77")
+
+[node name="BarScene_test" parent="Actor" unique_id=781053813 instance=ExtResource("10_58rju")]
+visible = false
+
+[node name="EventSceneBindings" type="Node" parent="." unique_id=1511801474]
+script = ExtResource("6_q78nd")
+bindings = Dictionary[StringName, NodePath]({
+&"book": NodePath("../Actor/book"),
+&"event_presentation": NodePath("../Actor"),
+&"event_spawner": NodePath("../EventSceneSpawner")
+})
+
+[node name="EventSceneController" type="Node" parent="." unique_id=1827286310]
+script = ExtResource("7_2ltf6")
+event_definition = ExtResource("8_uqfgm")
+
+[node name="Node" type="Node" parent="." unique_id=380035902]
+
+[editable path="Actor/book/blank_book"]
+[editable path="Actor/BarScene_test"]

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://di66ngq5c2ox2" path="res://resources/environment/test/EntornoArena.glb" id="1_srh1g"]
 [ext_resource type="Script" uid="uid://d132v2qp2fqu7" path="res://features/camera/camera_container.gd" id="2_7ovah"]
+[ext_resource type="PackedScene" uid="uid://pv4tkdlup8hf" path="res://resources/environment/test/TestEnvironmentEvent.glb" id="2_s8pgx"]
 [ext_resource type="Script" uid="uid://bkkwhauk12crs" path="res://features/camera/virtual_camera.gd" id="3_qva4v"]
 [ext_resource type="Script" uid="uid://drht1ab2f5obc" path="res://features/combat/controllers/turn_based_combat/combat_manager.gd" id="4_s8pgx"]
 [ext_resource type="Script" uid="uid://cigvuflhblnyd" path="res://features/combat/controllers/combat state machine/combat_state_machine.gd" id="5_fhypj"]
@@ -29,16 +30,10 @@ ambient_light_source = 2
 ambient_light_color = Color(0.8089983, 0.8089983, 0.80899835, 1)
 reflected_light_source = 1
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_isoin"]
-albedo_color = Color(0.40275747, 0.69517034, 0.19359463, 1)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_b6bnk"]
-size = Vector2(100, 100)
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_qva4v"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_s8pgx"]
 viewport_path = NodePath("ModelVisualComponent/StatsView/SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_s8pgx"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_fhypj"]
 viewport_path = NodePath("ModelVisualComponent/StatsView/DamageSubViewport")
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_lfkuk"]
@@ -50,7 +45,7 @@ fractal_weighted_strength = 1.0
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ocks5"]
 noise = SubResource("FastNoiseLite_lfkuk")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fhypj"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h46tf"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("9_qva4v")
@@ -78,13 +73,12 @@ light_specular = 0.0
 light_bake_mode = 1
 sky_mode = 1
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment" unique_id=1950242176]
-visible = false
-material_override = SubResource("StandardMaterial3D_isoin")
-mesh = SubResource("PlaneMesh_b6bnk")
-
 [node name="EntornoArena" parent="Environment" unique_id=1168665643 instance=ExtResource("1_srh1g")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.1361115, 8.76)
+visible = false
+
+[node name="TestEnvironmentEvent" parent="Environment" unique_id=32247054 instance=ExtResource("2_s8pgx")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 13.947804)
 
 [node name="CameraContainer" type="Node3D" parent="." unique_id=1252865407 node_paths=PackedStringArray("selected_camera")]
 script = ExtResource("2_7ovah")
@@ -174,36 +168,79 @@ script = ExtResource("7_2tack")
 [node name="Player" parent="BattleManager/CombatGroups/PlayerGroup" unique_id=136977887 instance=ExtResource("8_phb0n")]
 
 [node name="LifeView" parent="BattleManager/CombatGroups/PlayerGroup/Player/ModelVisualComponent/StatsView" parent_id_path=PackedInt32Array(136977887, 1038761412) index="2" unique_id=1436878656]
-texture = SubResource("ViewportTexture_qva4v")
-
-[node name="DamageView" parent="BattleManager/CombatGroups/PlayerGroup/Player/ModelVisualComponent/StatsView" parent_id_path=PackedInt32Array(136977887, 1038761412) index="4" unique_id=2027840614]
 texture = SubResource("ViewportTexture_s8pgx")
 
+[node name="DamageView" parent="BattleManager/CombatGroups/PlayerGroup/Player/ModelVisualComponent/StatsView" parent_id_path=PackedInt32Array(136977887, 1038761412) index="4" unique_id=2027840614]
+texture = SubResource("ViewportTexture_fhypj")
+
 [node name="Skeleton3D" parent="BattleManager/CombatGroups/PlayerGroup/Player/ModelVisualComponent/mage/bro_rig" parent_id_path=PackedInt32Array(136977887, 1913276100) index="0" unique_id=1297471484]
-bones/2/position = Vector3(-0.006957193, 0.8803437, 0.062224768)
-bones/2/rotation = Quaternion(0.04964289, -0.13939865, 0.0013169002, 0.9889903)
-bones/4/rotation = Quaternion(-0.036064755, 0.019428093, 0.007701365, 0.99913096)
-bones/5/rotation = Quaternion(-0.07229437, 0.064763315, 0.010567284, 0.99522245)
-bones/6/rotation = Quaternion(-0.5726307, -0.40619883, -0.4370611, 0.56220484)
-bones/7/rotation = Quaternion(-0.42569032, 0.6192337, -0.48663437, 0.44556087)
-bones/8/rotation = Quaternion(0.08110741, 0.0015412269, -0.00012542451, 0.9967042)
-bones/9/rotation = Quaternion(-0.027316453, 0.0004592151, 0.0024348965, 0.9996238)
-bones/25/rotation = Quaternion(-0.5696334, 0.4169218, 0.42906302, 0.5635593)
-bones/26/rotation = Quaternion(0.37823257, 0.6470519, -0.45247456, -0.48325035)
-bones/27/rotation = Quaternion(0.70756495, 0.028687194, -0.028771987, 0.7054793)
-bones/28/rotation = Quaternion(0.13777174, 0.7611452, -0.13466394, 0.61930823)
-bones/44/rotation = Quaternion(0.17381726, -0.042628765, -0.004581717, 0.9838442)
-bones/46/rotation = Quaternion(0.090195924, 0.033088572, -0.0032484194, 0.99536896)
-bones/47/rotation = Quaternion(0.97115034, 0.036015436, -0.19139549, 0.13761416)
-bones/48/rotation = Quaternion(0.16351461, 0.003569101, -0.00059159525, 0.9865343)
-bones/49/rotation = Quaternion(-0.50397074, -0.2641057, -0.09430244, 0.81692636)
-bones/51/rotation = Quaternion(0.97619075, -0.031078782, 0.19153424, 0.09695618)
-bones/52/rotation = Quaternion(0.14522418, -0.0034801338, 0.00051082426, 0.9893926)
-bones/53/position = Vector3(1.5427513e-08, 0.432644, -4.612019e-09)
-bones/53/rotation = Quaternion(-0.54643524, 0.018301034, -0.031110907, 0.8367232)
+bones/0/rotation = Quaternion(-0.011406741, 0.044248644, 0.99889153, -0.011303348)
+bones/1/rotation = Quaternion(-0.5753082, 0.575308, 0.41112122, -0.41112125)
+bones/2/position = Vector3(-0.006956518, 0.87534034, 0.0659491)
+bones/2/rotation = Quaternion(0.019842152, -0.13935623, 0.005517077, 0.99002814)
+bones/3/rotation = Quaternion(-0.018046888, 7.6413285e-09, 4.345655e-09, 0.99983716)
+bones/4/rotation = Quaternion(0.0010814683, 0.023103878, -0.0001290445, 0.99973255)
+bones/5/rotation = Quaternion(-0.035164457, 0.0762478, 0.0032382966, 0.99646336)
+bones/6/position = Vector3(0.037929762, 0.15042987, 0.030401103)
+bones/6/rotation = Quaternion(-0.5866076, -0.38897997, -0.44892836, 0.55049926)
+bones/7/rotation = Quaternion(-0.41944402, 0.5999587, -0.5094707, 0.45227858)
+bones/8/position = Vector3(-1.0826666e-08, 0.25736415, 2.3366937e-08)
+bones/8/rotation = Quaternion(0.08110826, 0.00032088952, -2.6180274e-05, 0.9967053)
+bones/9/position = Vector3(3.0375737e-09, 0.25647002, 3.394696e-09)
+bones/9/rotation = Quaternion(-0.027317934, 0.00010249011, 0.0024541707, 0.9996238)
+bones/10/position = Vector3(-0.0004997272, 0.0906765, 0.036388494)
+bones/10/rotation = Quaternion(-0.017172229, 0.7269746, -0.012373072, 0.6863381)
+bones/11/rotation = Quaternion(0.0023569278, 0.00010069911, -4.787689e-07, 0.99999726)
+bones/12/rotation = Quaternion(0.0033523499, -0.0002071012, -3.094335e-07, 0.9999944)
+bones/19/position = Vector3(-0.0027187448, 0.08697871, -0.011640191)
+bones/19/rotation = Quaternion(-0.017153215, 0.7270386, -0.01239353, 0.6862704)
+bones/20/rotation = Quaternion(0.0023301248, 7.954664e-06, -8.6681564e-07, 0.99999726)
+bones/21/rotation = Quaternion(0.0032462415, -8.068576e-06, 1.0621117e-06, 0.9999948)
+bones/22/position = Vector3(0.012657707, 0.022167046, 0.017135125)
+bones/22/rotation = Quaternion(0.11230209, 0.9491348, 0.29267967, -0.02949488)
+bones/23/rotation = Quaternion(0.16022632, 5.2142423e-06, 1.4301986e-06, 0.98708034)
+bones/24/rotation = Quaternion(-0.0006802829, -1.5201513e-06, -9.0340643e-07, 0.99999976)
+bones/25/position = Vector3(-0.037929717, 0.15042976, 0.03040111)
+bones/25/rotation = Quaternion(-0.5865857, 0.38918626, 0.44878677, 0.5504922)
+bones/26/rotation = Quaternion(0.33819464, 0.646527, -0.44974065, -0.51513165)
+bones/27/position = Vector3(3.2557274e-08, 0.24770457, 3.3759626e-09)
+bones/27/rotation = Quaternion(0.7314265, 0.04228936, -0.045549095, 0.67908186)
+bones/28/position = Vector3(3.144714e-08, 0.24628751, 9.6033126e-08)
+bones/28/rotation = Quaternion(0.12407191, 0.76424706, -0.15207073, 0.61433476)
+bones/29/position = Vector3(0.0004995577, 0.09067649, 0.036388576)
+bones/29/rotation = Quaternion(-0.017171588, -0.7269747, 0.012373101, 0.686338)
+bones/30/rotation = Quaternion(0.0023573379, -0.00010048153, 7.578336e-07, 0.99999726)
+bones/31/rotation = Quaternion(0.003351143, 0.00020716529, 1.7598495e-07, 0.9999944)
+bones/32/position = Vector3(0.0050197635, 0.09128243, 0.013297638)
+bones/33/rotation = Quaternion(-0.0021382573, -5.1314364e-06, -4.884161e-07, 0.9999978)
+bones/34/rotation = Quaternion(0.056613207, 4.0954046e-06, -1.9903553e-07, 0.9983962)
+bones/38/position = Vector3(0.002718849, 0.08697886, -0.0116400905)
+bones/38/rotation = Quaternion(-0.01715334, -0.72703856, 0.012392976, 0.6862704)
+bones/39/rotation = Quaternion(0.0023304368, -7.87994e-06, 1.0955146e-06, 0.9999973)
+bones/40/rotation = Quaternion(0.0032459951, 8.162145e-06, -1.2215884e-06, 0.9999948)
+bones/41/position = Vector3(-0.012657689, 0.022166988, 0.017135112)
+bones/41/rotation = Quaternion(-0.6976952, 0.703881, 0.07862685, -0.10766041)
+bones/42/rotation = Quaternion(0.16022612, -5.2219257e-06, -1.2309974e-06, 0.98708034)
+bones/43/rotation = Quaternion(-0.00068030023, 1.5569385e-06, 8.037633e-07, 0.99999976)
+bones/44/rotation = Quaternion(0.13690567, -0.04965047, 0.0027804878, 0.9893351)
+bones/45/rotation = Quaternion(-0.11433156, 0.07435184, -0.008581372, 0.99061924)
+bones/46/rotation = Quaternion(0.052423228, 0.025402445, -0.004562907, 0.9982915)
+bones/47/rotation = Quaternion(0.9739024, 0.03531231, -0.19160736, 0.116420835)
+bones/48/position = Vector3(4.1515268e-08, 0.39567122, -2.5262114e-08)
+bones/48/rotation = Quaternion(0.18346806, 0.0042623766, -0.00079550507, 0.98301613)
+bones/49/position = Vector3(-1.169974e-08, 0.43147734, -5.820766e-11)
+bones/49/rotation = Quaternion(-0.5141436, -0.2652412, -0.09055516, 0.8106191)
+bones/50/rotation = Quaternion(-2.992092e-07, 0.95680606, -0.29072693, -7.548806e-07)
+bones/51/rotation = Quaternion(0.97640514, -0.049133904, 0.19251724, 0.084593475)
+bones/52/position = Vector3(-4.0570702e-09, 0.395842, 6.4028427e-10)
+bones/52/rotation = Quaternion(0.17748486, -0.0063551893, 0.0011461833, 0.9841024)
+bones/52/scale = Vector3(1, 1.000002, 0.999998)
+bones/53/position = Vector3(7.1822948e-09, 0.4318498, -4.038215e-08)
+bones/53/rotation = Quaternion(-0.56124294, 0.018206766, -0.033348244, 0.82677865)
+bones/54/rotation = Quaternion(-9.370335e-05, 0.95680594, -0.2907274, -0.00030872508)
 
 [node name="cuerpoModificado_001" parent="BattleManager/CombatGroups/PlayerGroup/Player/ModelVisualComponent/mage/bro_rig/Skeleton3D" index="1" unique_id=1979456466]
-material_override = SubResource("ShaderMaterial_fhypj")
+material_override = SubResource("ShaderMaterial_h46tf")
 
 [node name="EnemyGroup" type="Node" parent="BattleManager/CombatGroups" unique_id=1434491143]
 script = ExtResource("7_2tack")

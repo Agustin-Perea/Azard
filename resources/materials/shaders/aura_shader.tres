@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://oshbbsfvtrbs"]
+
+[ext_resource type="Shader" uid="uid://mjloyrnrb38" path="res://resources/materials/shaders/aura_shader.gdshader" id="1_6dc2o"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6dc2o")
+shader_parameter/_ColorAura = Color(0.9953333, 0.98, 1, 1)
+shader_parameter/_Thickness = 0.022000001045
+shader_parameter/_Speed = 5.0
+shader_parameter/_WobbleStrength = 0.05000000074506
+shader_parameter/_Alpha = 0.0

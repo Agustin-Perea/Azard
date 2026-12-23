@@ -106,7 +106,8 @@ func _build_save_data(game_state : GameState) -> Dictionary:
 		"chips": _build_chips_save_data(game_state), 
 		"bets": _build_bets_save_data(game_state),
 		"stadistics": _build_stadistics_save_data(game_state),
-		"scence_changed_value": {"temp_scene_changed_value": game_state.temp_scene_changed_value}
+		"scence_changed_value": {"temp_scene_changed_value": game_state.temp_scene_changed_value},
+		"rng_states": _build_rng_states_save_data(game_state)
 	}
 
 func _apply_save_data(game_state : GameState, data: Dictionary) -> void:
@@ -129,6 +130,7 @@ func _apply_save_data(game_state : GameState, data: Dictionary) -> void:
 	
 	_apply_bets_save_data(game_state,data.get("bets", []))
 	_apply_stadistics_save_data(game_state,data.get("stadistics", []))
+	_apply_rng_states_save_data(game_state, data.get("rng_states", {}))
 	GameState.temp_scene_changed_value = int(data.get("scence_changed_value", []).get("temp_scene_changed_value", 0))
 	game_state.initialized.emit()
 	game_state.table_ready.emit()
@@ -498,3 +500,17 @@ func _apply_chips_save_data(game_state : GameState, data: Array) -> void:
 				float(chip_data.get("pos_y", 0.0)),
 				float(chip_data.get("pos_z", 0.0))
 			)
+
+
+func _build_rng_states_save_data(game_state : GameState) -> Dictionary:
+	var states := game_state.object_pool_database.get_rng_states()
+	if game_state.balls_deck != null and game_state.balls_deck.has_method("get_rng_state"):
+		states["balls_deck"] = game_state.balls_deck.get_rng_state()
+	return states
+
+func _apply_rng_states_save_data(game_state : GameState, data: Dictionary) -> void:
+	if data.is_empty():
+		return
+	game_state.object_pool_database.apply_rng_states(data)
+	if data.has("balls_deck") and game_state.balls_deck != null and game_state.balls_deck.has_method("set_rng_state"):
+		game_state.balls_deck.set_rng_state(int(data["balls_deck"]))

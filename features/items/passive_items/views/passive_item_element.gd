@@ -1,6 +1,8 @@
 extends MoveableElement
 class_name PassiveItemElement
 
+signal item_claimed
+
 @export var passive_item_data: PassiveItemDefinition
 
 
@@ -63,8 +65,11 @@ func _on_chip_dropped(container_area: Area3D):
 
 @warning_ignore("unused_parameter")
 func _on_button_add_pressed()->void:
+	if not visible or passive_item_data == null:
+		return
 	GameState.add_passive_item(passive_item_data)
 	deactivate()
+	item_claimed.emit()
 	
 func activate()->void:
 	#data = ObjectPoolsDataBase.passive_item_pool_definition.get_random_item()

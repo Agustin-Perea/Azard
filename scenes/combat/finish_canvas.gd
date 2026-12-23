@@ -1,6 +1,7 @@
 extends Control
 
 @onready var continue_button : Button = $Button
+@onready var message : RichTextLabel = $RichTextLabel
 @onready var stadisitcs : FinishStadisticsControl = $"../Finish_Stadistics"
 func _ready() -> void:
 	MusicManager.play_music(Constants.MUSIC_FINISH)
@@ -8,4 +9,5 @@ func _ready() -> void:
 	
 func on_button_pressed() -> void:
 	continue_button.visible = false
+	message.visible = false
 	stadisitcs.aparecer()

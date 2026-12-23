@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cl4scniw4avv3"]
+
+[sub_resource type="Gradient" id="Gradient_bqn02"]
+colors = PackedColorArray(0.9445, 1, 0.63, 0.29803923, 0.9445, 1, 0.63, 0.30980393)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g8psm"]
+gradient = SubResource("Gradient_bqn02")
+
+[resource]
+transparency = 1
+shading_mode = 0
+diffuse_mode = 3
+albedo_texture = SubResource("GradientTexture2D_g8psm")

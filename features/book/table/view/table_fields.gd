@@ -8,6 +8,12 @@ class_name TableFields
 		actualizar = false
 		setup_multimesh()
 
+@export var prebake_label_preview: bool = false:
+	set(value):
+		prebake_label_preview = value
+		if value and is_inside_tree() and is_node_ready():
+			call_deferred("bake_label_preview")
+
 @export var offset_x: float = 0.222
 @export var offset_z: float = 0.135
 
@@ -48,6 +54,72 @@ func _ready() -> void:
 	number_labels.sort_custom(func(a, b): return a.get_index() < b.get_index())
 	setup_multimesh()
 	_on_table_ready()
+
+	if prebake_label_preview:
+		call_deferred("bake_label_preview")
+
+
+## Crea una vista previa combinada de los Label3D de la mesa. Los labels se
+## ocultan al terminar para permitir comparar la malla prebakeada.
+func bake_label_preview() -> void:
+	print("table_fields: preparando preview con ", number_labels.size(), " labels")
+
+	var preview_parent := labels.get_parent()
+	var preview_root := preview_parent.get_node_or_null("PrebakedLabelPreview") as Node3D
+	if preview_root == null:
+		preview_root = Node3D.new()
+		preview_root.name = "PrebakedLabelPreview"
+		preview_parent.add_child(preview_root)
+
+	for child in preview_root.get_children():
+		child.queue_free()
+
+	var tools: Dictionary = {}
+	var transforms: Dictionary = {}
+
+	for label in number_labels:
+		var key := _color_key(label.modulate)
+		if not tools.has(key):
+			tools[key] = SurfaceTool.new()
+			transforms[key] = label.modulate
+
+		var text_mesh := TextMesh.new()
+		text_mesh.text = label.text
+		text_mesh.font = label.font
+		text_mesh.font_size = label.font_size
+		text_mesh.pixel_size = label.pixel_size
+		text_mesh.depth = 0.001
+		text_mesh.horizontal_alignment = label.horizontal_alignment
+		text_mesh.vertical_alignment = label.vertical_alignment
+
+		var surface_tool := tools[key] as SurfaceTool
+		for surface_index in text_mesh.get_surface_count():
+			surface_tool.append_from(text_mesh, surface_index, labels.transform * label.transform)
+
+	for key in tools:
+		var surface_tool := tools[key] as SurfaceTool
+		var combined: ArrayMesh = surface_tool.commit()
+
+		var preview := MeshInstance3D.new()
+		preview.name = "Prebaked_" + str(key)
+		preview.mesh = combined
+
+		var material := StandardMaterial3D.new()
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.albedo_color = transforms[key]
+		material.disable_receive_shadows = true
+		preview.material_override = material
+		preview_root.add_child(preview)
+
+	print("PrebakedLabelPreview: ", tools.size(), " mallas creadas")
+	labels.visible = false
+
+
+func _color_key(color: Color) -> String:
+	var r := snappedi(color.r * 255.0, 1)
+	var g := snappedi(color.g * 255.0, 1)
+	var b := snappedi(color.b * 255.0, 1)
+	return str(r) + "_" + str(g) + "_" + str(b)
 	
 func setup_multimesh():
 	if not multimesh: return

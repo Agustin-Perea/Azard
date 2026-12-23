@@ -7,3 +7,6 @@ menu_btn_play,Jugar,Play
 menu_btn_help,Ayuda,Help
 menu_btn_options,Opciones,Options
 menu_btn_exit,Salir,Exit
+event_reward_intro,Parece que hay un tesoro,There seems to be a treasure
+event_reward_no_thanks,"No, gracias","No, thanks"
+event_reward_another_chest,"Sí, otro cofre","Yes, another chest"

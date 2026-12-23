@@ -1,41 +1,181 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
-  <defs>
-    <clipPath id="corte-circular-toon">
-      <circle cx="250" cy="250" r="210" />
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 500 500"
+   width="100%"
+   height="100%"
+   version="1.1"
+   id="svg53"
+   sodipodi:docname="copper_lens.svg"
+   inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview55"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     showgrid="false"
+     inkscape:zoom="0.58619152"
+     inkscape:cx="-131.35639"
+     inkscape:cy="281.47797"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g51" />
+  <defs
+     id="defs5">
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 250 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_z="500 : 250 : 1"
+       inkscape:persp3d-origin="250 : 166.66667 : 1"
+       id="perspective1856" />
+    <clipPath
+       id="corte-circular-toon">
+      <circle
+         cx="250"
+         cy="250"
+         r="210"
+         id="circle2" />
     </clipPath>
   </defs>
-
-  <circle cx="250" cy="250" r="218" fill="none" stroke="#ffffff" stroke-width="16" />
-
-  <g clip-path="url(#corte-circular-toon)">
-    <circle cx="250" cy="250" r="210" fill="#1e1e24" />
-
-    <rect x="230" y="20" width="40" height="460" fill="#4a4a5a" />
-    <rect x="20" y="230" width="460" height="40" fill="#4a4a5a" />
-
-    <circle cx="250" cy="250" r="190" fill="none" stroke="#d66838" stroke-width="28" />
-    <circle cx="250" cy="250" r="204" fill="none" stroke="#1e1e24" stroke-width="3" />
-    <circle cx="250" cy="250" r="176" fill="none" stroke="#1e1e24" stroke-width="3" />
-
-    <circle cx="250" cy="250" r="140" fill="none" stroke="#e88048" stroke-width="14" />
-    <circle cx="250" cy="250" r="100" fill="none" stroke="#d66838" stroke-width="10" />
-    
-    <circle cx="250" cy="250" r="147" fill="none" stroke="#1e1e24" stroke-width="2" />
-    <circle cx="250" cy="250" r="133" fill="none" stroke="#1e1e24" stroke-width="2" />
-    <circle cx="250" cy="250" r="105" fill="none" stroke="#1e1e24" stroke-width="2" />
-    <circle cx="250" cy="250" r="95" fill="none" stroke="#1e1e24" stroke-width="2" />
-
-    <circle cx="250" cy="250" r="60" fill="#32323d" stroke="#1e1e24" stroke-width="4" />
-
-    <circle cx="250" cy="250" r="45" fill="none" stroke="#111115" stroke-width="3" />
-    <path d="M 250 190 V 310 M 190 250 H 310" stroke="#111115" stroke-width="4" />
-
-    <circle cx="250" cy="250" r="24" fill="#e88048" stroke="#1e1e24" stroke-width="3" />
-    <circle cx="242" cy="242" r="5" fill="#ffffff" />
-
-    <polygon points="250,110 264,135 250,160 236,135" fill="#e88048" stroke="#1e1e24" stroke-width="3" />
-    <polygon points="250,390 264,365 250,340 236,365" fill="#e88048" stroke="#1e1e24" stroke-width="3" />
-    <polygon points="390,250 365,264 340,250 365,236" fill="#e88048" stroke="#1e1e24" stroke-width="3" />
-    <polygon points="110,250 135,264 160,250 135,236" fill="#e88048" stroke="#1e1e24" stroke-width="3" />
+  <circle
+     cx="250"
+     cy="250"
+     r="199.70662"
+     fill="none"
+     stroke="#ffffff"
+     stroke-width="16"
+     id="circle7"
+     style="stroke-width:30;stroke-dasharray:none" />
+  <g
+     clip-path="url(#corte-circular-toon)"
+     id="g51"
+     transform="matrix(0.91608538,0,0,0.91608538,20.978654,20.978654)"
+     style="stroke-width:1.0916">
+    <circle
+       cx="250"
+       cy="250"
+       r="210"
+       fill="#1e1e24"
+       id="circle9"
+       style="stroke-width:1.19159" />
+    <circle
+       cx="250"
+       cy="250"
+       r="190"
+       fill="none"
+       stroke="#d66838"
+       stroke-width="30.5648"
+       id="circle15" />
+    <circle
+       cx="250"
+       cy="250"
+       r="204"
+       fill="none"
+       stroke="#1e1e24"
+       stroke-width="3.2748"
+       id="circle17" />
+    <circle
+       cx="250"
+       cy="250"
+       r="176"
+       fill="none"
+       stroke="#1e1e24"
+       stroke-width="3.2748"
+       id="circle19" />
+    <circle
+       cx="250"
+       cy="250"
+       r="117.61493"
+       fill="none"
+       stroke="#e88048"
+       stroke-width="15.2824"
+       id="circle21" />
+    <circle
+       cx="250"
+       cy="250"
+       r="133"
+       fill="none"
+       stroke="#1e1e24"
+       stroke-width="2.1832"
+       id="circle27" />
+    <circle
+       fill="none"
+       stroke="#1e1e24"
+       stroke-width="2.1832"
+       id="circle29"
+       r="105"
+       cy="250"
+       cx="250" />
+    <circle
+       cx="250"
+       cy="250"
+       r="60"
+       fill="#32323d"
+       stroke="#1e1e24"
+       stroke-width="4.36641"
+       id="circle33" />
+    <circle
+       cx="250"
+       cy="250"
+       r="45"
+       fill="none"
+       stroke="#111115"
+       stroke-width="3.2748"
+       id="circle35" />
+    <path
+       d="M 250,190 V 310 M 190,250 H 310"
+       stroke="#111115"
+       stroke-width="4.36641"
+       id="path37" />
+    <circle
+       cx="250"
+       cy="250"
+       r="24"
+       fill="#e88048"
+       stroke="#1e1e24"
+       stroke-width="3.2748"
+       id="circle39" />
+    <circle
+       cx="242"
+       cy="242"
+       r="5"
+       fill="#ffffff"
+       id="circle41"
+       style="stroke-width:1.19159" />
+    <polygon
+       points="236,135 250,110 264,135 250,160 "
+       fill="#e88048"
+       stroke="#1e1e24"
+       stroke-width="3.2748"
+       id="polygon43" />
+    <polygon
+       points="236,365 250,390 264,365 250,340 "
+       fill="#e88048"
+       stroke="#1e1e24"
+       stroke-width="3.2748"
+       id="polygon45" />
+    <polygon
+       points="365,236 390,250 365,264 340,250 "
+       fill="#e88048"
+       stroke="#1e1e24"
+       stroke-width="3.2748"
+       id="polygon47" />
+    <polygon
+       points="135,236 110,250 135,264 160,250 "
+       fill="#e88048"
+       stroke="#1e1e24"
+       stroke-width="3.2748"
+       id="polygon49" />
   </g>
 </svg>

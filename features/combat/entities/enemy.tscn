@@ -46,9 +46,11 @@ shader_parameter/flash_modifier = 0.0
 render_priority = 0
 shader = ExtResource("7_xxll8")
 shader_parameter/active = true
-shader_parameter/weight = 0.02
-shader_parameter/color = Color(1, 1, 1, 0.5882353)
-shader_parameter/offset = Vector3(0, 0.08, -0.04)
+shader_parameter/weight = 0.035
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/offset = Vector3(0.01, 0.065, -0.065)
+shader_parameter/speed = 1.5000000712500001
+shader_parameter/wobble_strength = 0.030000001425
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fldkf"]
 bg_color = Color(0.21568628, 0.21568628, 0.21568628, 0.56078434)
@@ -125,10 +127,11 @@ physics_interpolation_mode = 2
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 
 [node name="Bat" parent="ModelVisualComponent/bat" index="0" unique_id=832293639]
-transform = Transform3D(1.0083537, 0, 0, 0, 0.9866341, 0, 0, 0, 1, 0, 1.9995972, 0)
+transform = Transform3D(1.0452785, 0, 0, 0, 0.92755413, 0, 0, 0, 1, 0, 1.6992162, 0)
 material_override = SubResource("ShaderMaterial_b34tf")
 material_overlay = SubResource("ShaderMaterial_206xx")
-"blend_shapes/Key 1" = 0.27552935
+"blend_shapes/Key 1" = 0.72712374
+"blend_shapes/Key 3" = 0.27287623
 
 [node name="AnimationPlayer" parent="ModelVisualComponent/bat" index="1" unique_id=884223044]
 active = false

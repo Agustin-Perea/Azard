@@ -71,8 +71,9 @@ func _on_button_up() -> void:
 	_on_map_node_selected()
 
 	#TransitionLayer._change_scene_to(node.node_scene.get_battle_scene())
-	UiEventBus.change_scene_to.emit(node.node_scene.battle_scene_path)
 	GameState.temp_scene_changed_value += 1
+	UiEventBus.change_scene_to.emit(node.node_scene.battle_scene_path)
+	
 	
 func deactivate():
 	if animation_tween:

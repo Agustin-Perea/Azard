@@ -1,8 +1,10 @@
 [gd_scene format=4 uid="uid://w7ydwulmee8b"]
 
 [ext_resource type="PackedScene" uid="uid://di66ngq5c2ox2" path="res://resources/environment/test/EntornoArena.glb" id="1_iwim8"]
+[ext_resource type="PackedScene" uid="uid://bfwnmfio0kt73" path="res://resources/environment/test/TestEnvironment3.glb" id="2_5nplp"]
 [ext_resource type="Script" uid="uid://d132v2qp2fqu7" path="res://features/camera/camera_container.gd" id="2_vuiwh"]
 [ext_resource type="Script" uid="uid://bkkwhauk12crs" path="res://features/camera/virtual_camera.gd" id="3_8sxdn"]
+[ext_resource type="PackedScene" uid="uid://pv4tkdlup8hf" path="res://resources/environment/test/TestEnvironmentEvent.glb" id="3_w84a0"]
 [ext_resource type="Script" uid="uid://drx37ollp3sgu" path="res://scenes/shop/shop_scene_controller.gd" id="4_ht2a7"]
 [ext_resource type="PackedScene" uid="uid://yr01earu6jnl" path="res://scenes/players/mage/player.tscn" id="5_ljl27"]
 [ext_resource type="Script" uid="uid://b82ivoeru5iay" path="res://core/utils/3d_button.gd" id="6_31hve"]
@@ -34,6 +36,10 @@ sky = SubResource("Sky_vt4cp")
 ambient_light_source = 2
 ambient_light_color = Color(0.8089983, 0.8089983, 0.80899835, 1)
 reflected_light_source = 1
+glow_bloom = 0.51
+fog_light_color = Color(0.7876, 0.88, 0.484, 1)
+fog_sky_affect = 0.0
+fog_depth_begin = 0.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_isoin"]
 albedo_color = Color(0.40275747, 0.69517034, 0.19359463, 1)
@@ -423,6 +429,18 @@ mesh = SubResource("PlaneMesh_b6bnk")
 
 [node name="EntornoArena" parent="Environment" unique_id=1168665643 instance=ExtResource("1_iwim8")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.1361115, 8.76)
+visible = false
+
+[node name="TestEnvironment3" parent="Environment" unique_id=1630517696 instance=ExtResource("2_5nplp")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.065, 0, 12.224)
+visible = false
+
+[node name="TestEnvironment4" parent="Environment" unique_id=349262112 instance=ExtResource("2_5nplp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.9852383)
+visible = false
+
+[node name="TestEnvironmentEvent" parent="Environment" unique_id=1266170686 instance=ExtResource("3_w84a0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.8913038)
 
 [node name="CameraContainer" type="Node3D" parent="." unique_id=1252865407 node_paths=PackedStringArray("selected_camera")]
 script = ExtResource("2_vuiwh")

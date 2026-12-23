@@ -1,44 +1,64 @@
 [gd_scene format=3 uid="uid://ljs75i2re1r6"]
 
-[ext_resource type="PackedScene" uid="uid://di66ngq5c2ox2" path="res://resources/environment/test/EntornoArena.glb" id="1_b6bnk"]
 [ext_resource type="Script" uid="uid://d132v2qp2fqu7" path="res://features/camera/camera_container.gd" id="2_02vyu"]
+[ext_resource type="PackedScene" uid="uid://bfwnmfio0kt73" path="res://resources/environment/test/TestEnvironment3.glb" id="2_4aapt"]
 [ext_resource type="PackedScene" uid="uid://yr01earu6jnl" path="res://scenes/players/mage/player.tscn" id="2_isoin"]
-[ext_resource type="Script" uid="uid://bkkwhauk12crs" path="res://features/camera/virtual_camera.gd" id="3_jsid0"]
+[ext_resource type="PackedScene" uid="uid://pv4tkdlup8hf" path="res://resources/environment/test/TestEnvironmentEvent.glb" id="3_axs1r"]
 [ext_resource type="PackedScene" uid="uid://4biv6muw0kdx" path="res://features/combat/entities/enemy.tscn" id="4_b6bnk"]
 [ext_resource type="Script" uid="uid://cigvuflhblnyd" path="res://features/combat/controllers/combat state machine/combat_state_machine.gd" id="4_pq3st"]
+[ext_resource type="Shader" uid="uid://je6qwst3mvu" path="res://scenes/menu/star.gdshader" id="4_ygcga"]
 [ext_resource type="Script" uid="uid://co0yjyb6ah110" path="res://features/combat/controllers/combat state machine/combat_state.gd" id="5_0u8xs"]
 [ext_resource type="Script" uid="uid://drht1ab2f5obc" path="res://features/combat/controllers/turn_based_combat/combat_manager.gd" id="5_4aapt"]
+[ext_resource type="Texture2D" uid="uid://bugn2h6jrqhue" path="res://resources/materials/imported textures/kenney_particle-pack/PNG (Transparent)/star_08.png" id="5_cfu6f"]
+[ext_resource type="Script" uid="uid://ei6285rybnnq" path="res://resources/materials/temp/MotionBlurCompat.gd" id="6_7r1ju"]
+[ext_resource type="Shader" uid="uid://4a1mpfmenj6a" path="res://resources/materials/shaders/2D/blur.gdshader" id="6_cfu6f"]
 [ext_resource type="Script" uid="uid://qbivnun0epoi" path="res://features/combat/controllers/turn_based_combat/unit_group.gd" id="7_6b2ki"]
+[ext_resource type="Script" uid="uid://bkkwhauk12crs" path="res://features/camera/virtual_camera.gd" id="7_ygcga"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8ibt7"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ygcga"]
 sky_top_color = Color(0.5803922, 0.7882353, 0.95686275, 1)
 sky_horizon_color = Color(0.61960787, 0.85882354, 0.9372549, 1)
 ground_bottom_color = Color(0.5803922, 0.7882353, 0.95686275, 1)
 ground_horizon_color = Color(0.61960787, 0.85882354, 0.9372549, 1)
 
 [sub_resource type="Sky" id="Sky_vt4cp"]
-sky_material = SubResource("ProceduralSkyMaterial_8ibt7")
+sky_material = SubResource("ProceduralSkyMaterial_ygcga")
 radiance_size = 0
 
-[sub_resource type="Environment" id="Environment_njiuf"]
+[sub_resource type="Environment" id="Environment_cfu6f"]
 background_mode = 2
 sky = SubResource("Sky_vt4cp")
 ambient_light_source = 2
 ambient_light_color = Color(0.8089983, 0.8089983, 0.80899835, 1)
 reflected_light_source = 1
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_isoin"]
-albedo_color = Color(0.40275747, 0.69517034, 0.19359463, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7r1ju"]
+render_priority = 0
+shader = ExtResource("4_ygcga")
+shader_parameter/star_color = Color(0.95, 0.95, 0.95, 1)
+shader_parameter/scale = 7500.0
+shader_parameter/circle_ratio = 0.0
+shader_parameter/decay_magnitude = 0.0499999988824
+shader_parameter/rotate_speed = -0.05002235088238649
+shader_parameter/time_speed = 1.0
+shader_parameter/frequency_base = 0.67999998480064
+shader_parameter/frequency_disturbance_scale = 0.02999999932944
+shader_parameter/stop_shine = false
+shader_parameter/star_detail_x = 0.001
+shader_parameter/star_detail_y = 0.001
+shader_parameter/alpha_boost = 2.5
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_b6bnk"]
-size = Vector2(100, 100)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_guf56"]
+shader = ExtResource("6_cfu6f")
+shader_parameter/blur_direction = Vector2(0.03, 0.03)
+shader_parameter/samples = 4
 
 [node name="BattleScene1" type="Node3D" unique_id=536595362]
 
 [node name="Environment" type="Node" parent="." unique_id=1416635751]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1431979176]
-environment = SubResource("Environment_njiuf")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1536569510]
+environment = SubResource("Environment_cfu6f")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=1896513646]
 transform = Transform3D(0.8737722, -0.213958, 0.4367426, 0, 0.8980276, 0.43993917, -0.4863354, -0.38440663, 0.78467155, 0, 5.866068, 0)
@@ -48,13 +68,33 @@ light_specular = 0.0
 light_bake_mode = 1
 sky_mode = 1
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment" unique_id=1950242176]
+[node name="TestEnvironment3" parent="Environment" unique_id=2110192712 instance=ExtResource("2_4aapt")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.024356842, 9.536743e-07, 12.216435)
 visible = false
-material_override = SubResource("StandardMaterial3D_isoin")
-mesh = SubResource("PlaneMesh_b6bnk")
 
-[node name="EntornoArena" parent="Environment" unique_id=1168665643 instance=ExtResource("1_b6bnk")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.1361115, 8.76)
+[node name="TestEnvironmentEvent" parent="Environment" unique_id=550083758 instance=ExtResource("3_axs1r")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 15.195)
+
+[node name="Sprite3D" type="Sprite3D" parent="Environment" unique_id=1151385760]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.7109172, 12.770634, 41.42186)
+visible = false
+material_override = SubResource("ShaderMaterial_7r1ju")
+gi_mode = 0
+pixel_size = 0.015
+texture = ExtResource("5_cfu6f")
+
+[node name="ColorRect" type="ColorRect" parent="Environment" unique_id=882753882]
+visible = false
+material = SubResource("ShaderMaterial_guf56")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_7r1ju")
+intensity = 0.1
+enabled_effect = false
 
 [node name="CameraContainer" type="Node3D" parent="." unique_id=1252865407 node_paths=PackedStringArray("selected_camera")]
 script = ExtResource("2_02vyu")
@@ -65,7 +105,7 @@ physics_interpolation_mode = 2
 transform = Transform3D(-0.95731944, 0, -0.2890319, 0, 1, 0, 0.2890319, 0, -0.95731944, -1.5797986, 1.6798961, -1.6191579)
 current = true
 fov = 45.0
-script = ExtResource("3_jsid0")
+script = ExtResource("7_ygcga")
 max_angle = 1.0
 
 [node name="CombatCameras" type="Node" parent="CameraContainer" unique_id=1752700216]
@@ -79,7 +119,7 @@ transform = Transform3D(-0.9486057, -0.31646043, -1.3832925e-08, 0, -4.371139e-0
 fov = 45.0
 
 [node name="EnemySelectCamera" type="Camera3D" parent="CameraContainer/CombatCameras" unique_id=1450840542]
-transform = Transform3D(-0.9573195, 0, -0.28903192, 0, 1, 0, 0.28903192, 0, -0.9573195, -1.5797986, 1.6798961, -1.6191579)
+transform = Transform3D(-0.8972584, -0.0154083315, -0.4412369, 0, 0.99939084, -0.034899496, 0.44150585, -0.031313866, -0.8967118, -2.1158814, 1.6798961, -1.6191579)
 fov = 45.0
 
 [node name="DefeatCamera" type="Camera3D" parent="CameraContainer/CombatCameras" unique_id=1892104669]
@@ -148,5 +188,3 @@ script = ExtResource("7_6b2ki")
 
 [node name="Enemy" parent="BattleManager/CombatGroups/EnemyGroup" unique_id=986372475 instance=ExtResource("4_b6bnk")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 4.521)
-
-[editable path="Environment/EntornoArena"]

@@ -14,6 +14,7 @@ class_name BallElement
 var active : bool = true
 var description_active : bool = false
 
+@onready var trail : Line2D = $Line2D
 
 
 var shop_price: int = 0
@@ -70,6 +71,7 @@ func _assign_data_model(new_data:BallRuntimeState)->void:
 func activate()->void:
 	active = true
 	ball_mesh.visible = active
+	
 	aura.visible = active
 	$CollisionShape3D.disabled = false
 

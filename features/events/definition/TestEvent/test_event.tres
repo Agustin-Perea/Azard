@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="GameEventDefinition" format=3 uid="uid://bpy4voo70qqkj"]
+
+[ext_resource type="Script" uid="uid://xpujyw6hey03" path="res://features/events/definition/game_event_definition.gd" id="1_5y42l"]
+[ext_resource type="Script" uid="uid://c0052f7ryxr4x" path="res://features/events/definition/event_page_definition.gd" id="1_jk30d"]
+[ext_resource type="Script" uid="uid://ky4saiirmhpy" path="res://features/events/definition/event_action_step_definition.gd" id="2_action"]
+[ext_resource type="Script" uid="uid://qjfw2uqtrprx" path="res://features/events/definition/event_spawn_definition.gd" id="2_e3pk7"]
+[ext_resource type="PackedScene" uid="uid://f4i708y4w531" path="res://scenes/spawneables/reward_scene_controller.tscn" id="3_vxpv3"]
+[ext_resource type="Script" uid="uid://dky7e8h5bqlto" path="res://features/events/definition/event_spawnable_definition.gd" id="4_iw38i"]
+[ext_resource type="Script" uid="uid://c1gr55hljbika" path="res://features/events/definition/event_choice_definition.gd" id="6_byehn"]
+
+[sub_resource type="Resource" id="Resource_intro_animation"]
+script = ExtResource("2_action")
+id = &"intro_animation"
+actor_id = &"reward_chest"
+action_id = &"play_intro"
+outcome_routes = Dictionary[StringName, StringName]({
+&"finished": &"reward_intro"
+})
+metadata/_custom_type_script = "uid://ky4saiirmhpy"
+
+[sub_resource type="Resource" id="Resource_claim_reward"]
+script = ExtResource("2_action")
+id = &"claim_reward"
+actor_id = &"reward_chest"
+action_id = &"open_and_claim"
+outcome_routes = Dictionary[StringName, StringName]({
+&"claimed": &""
+})
+metadata/_custom_type_script = "uid://ky4saiirmhpy"
+
+[sub_resource type="Resource" id="Resource_uutth"]
+script = ExtResource("4_iw38i")
+id = &"reward_chest"
+scene = ExtResource("3_vxpv3")
+
+[sub_resource type="Resource" id="Resource_8hyeo"]
+script = ExtResource("2_e3pk7")
+instance_id = &"reward_chest"
+spawnable = SubResource("Resource_uutth")
+
+[sub_resource type="Resource" id="Resource_reward_intro"]
+script = ExtResource("1_jk30d")
+id = &"reward_intro"
+text_key = &"event_reward_intro"
+next_step_id = &"claim_reward"
+auto_advance = true
+metadata/_custom_type_script = "uid://c0052f7ryxr4x"
+
+[resource]
+script = ExtResource("1_5y42l")
+id = &"test_event"
+start_step_id = &"intro_animation"
+initial_spawns = Array[ExtResource("2_e3pk7")]([SubResource("Resource_8hyeo")])
+action_steps = Array[ExtResource("2_action")]([SubResource("Resource_intro_animation"), SubResource("Resource_claim_reward")])
+pages = Array[ExtResource("1_jk30d")]([SubResource("Resource_reward_intro")])
+metadata/_custom_type_script = "uid://xpujyw6hey03"

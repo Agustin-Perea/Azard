@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://8xw4tk38k04f"]
+
+[ext_resource type="Shader" uid="uid://ddg54w8eshpjd" path="res://resources/materials/shaders/2D/spaceM.gdshader" id="1_1xjxh"]
+
+[resource]
+render_priority = -1
+shader = ExtResource("1_1xjxh")
+shader_parameter/iResolution = Vector2(16, 9)
+shader_parameter/iTimeScale = 1.0
+shader_parameter/BackgroundColor = Color(0.061200004, 0.070266664, 0.17, 1)
+shader_parameter/Layer1Color = Color(0.5011149, 0.2989, 0.61, 1)
+shader_parameter/Layer2Color = Color(0.72156864, 0.32941177, 0.44705883, 1)
+shader_parameter/Layer3Color = Color(0.3312, 0.72, 0.50616, 1)
+shader_parameter/Layer1Density = 0.009
+shader_parameter/Layer2Density = 0.0090000004275
+shader_parameter/Layer3Density = 0.0170000008075
+shader_parameter/Layer1Size = 1.0
+shader_parameter/Layer2Size = 1.0
+shader_parameter/Layer3Size = 1.0
+shader_parameter/Layer1TwinkleSpeed = 1.8
+shader_parameter/Layer2TwinkleSpeed = 0.5
+shader_parameter/Layer3TwinkleSpeed = 0.1
+shader_parameter/Layer1TwinklePhase = 2.0
+shader_parameter/Layer2TwinklePhase = 0.0
+shader_parameter/Layer3TwinklePhase = 4.2

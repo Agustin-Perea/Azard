@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://cayh1skchy048"]
+
+[ext_resource type="Script" uid="uid://ct7o682wwdhjl" path="res://features/events/controllers/game_event_controller.gd" id="1_u0car"]
+[ext_resource type="Script" uid="uid://xb1vg0gb3vpk" path="res://features/events/controllers/event_scene_bindings.gd" id="2_scene_bindings"]
+[ext_resource type="PackedScene" uid="uid://pv4tkdlup8hf" path="res://resources/environment/test/TestEnvironmentEvent.glb" id="3_itflf"]
+[ext_resource type="Script" uid="uid://d132v2qp2fqu7" path="res://features/camera/camera_container.gd" id="4_lt62v"]
+[ext_resource type="Script" uid="uid://bkkwhauk12crs" path="res://features/camera/virtual_camera.gd" id="5_06oh4"]
+[ext_resource type="Script" uid="uid://ceicjyiridtaf" path="res://features/events/views/dialogue_layout.gd" id="22_8re4n"]
+[ext_resource type="Resource" uid="uid://bpy4voo70qqkj" path="res://features/events/definition/TestEvent/test_event.tres" id="24_test_event"]
+[ext_resource type="Script" uid="uid://dtmwjkfy0rvmu" path="res://features/events/controllers/event_scene_flow.gd" id="25_event_scene_flow"]
+[ext_resource type="Script" uid="uid://dxmitgr74synu" path="res://features/events/controllers/event_animation_actor.gd" id="26_event_animation_actor"]
+[ext_resource type="Script" uid="uid://oq6wgcjw1wth" path="res://features/events/controllers/event_scene_spawner.gd" id="27_event_scene_spawner"]
+
+[sub_resource type="Gradient" id="Gradient_jcorw"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.6834734, 1)
+colors = PackedColorArray(0, 0, 0, 0.73333335, 0, 0, 0, 0.6509804, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_62d1r"]
+gradient = SubResource("Gradient_jcorw")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ygmtf"]
+bg_color = Color(0.072842635, 0.072842635, 0.072842635, 0.5921569)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hu34s"]
+bg_color = Color(0, 0, 0, 0.627451)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2x0gq"]
+bg_color = Color(0.1728327, 0.17283267, 0.17283267, 0.49411765)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m175m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t5uoi"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j6cxv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n3j5s"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qrbcx"]
+
+[node name="EventScene" type="Node3D" unique_id=536595362]
+script = ExtResource("25_event_scene_flow")
+
+[node name="UI" type="Node" parent="." unique_id=1936921937]
+
+[node name="DialogueLayout" type="Node" parent="UI" unique_id=1083592349]
+
+[node name="Control" type="Control" parent="UI/DialogueLayout" unique_id=537701703]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("22_8re4n")
+
+[node name="TextureRect" type="TextureRect" parent="UI/DialogueLayout/Control" unique_id=133301532]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -271.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_62d1r")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI/DialogueLayout/Control" unique_id=489927592]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 144.0
+offset_top = -183.0
+offset_right = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/normal_font_size = 47
+bbcode_enabled = true
+text = "si ves esto hay un bug "
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="feedback_text_label" type="RichTextLabel" parent="UI/DialogueLayout/Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -104.0
+offset_right = 64.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = ""
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DialogueLayout/Control" unique_id=1298763411]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -319.0
+offset_top = -358.0
+offset_right = -69.0
+offset_bottom = -258.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="ButtonOption" type="Button" parent="UI/DialogueLayout/Control/VBoxContainer" unique_id=1114841985]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_ygmtf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hu34s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2x0gq")
+text = "button"
+
+[node name="ButtonNext" type="Button" parent="UI/DialogueLayout/Control" unique_id=529257351]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -323.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxEmpty_m175m")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_t5uoi")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_j6cxv")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_n3j5s")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qrbcx")
+
+[node name="Timer" type="Timer" parent="UI/DialogueLayout/Control" unique_id=1301517925]
+
+[node name="Environment" type="Node" parent="." unique_id=1416635751]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1431979176]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=1896513646]
+transform = Transform3D(0.8737722, -0.213958, 0.4367426, 0, 0.8980276, 0.43993917, -0.4863354, -0.38440663, 0.78467155, 0, 5.866068, 0)
+visible = false
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_specular = 0.0
+light_bake_mode = 1
+sky_mode = 1
+
+[node name="TestEnvironmentEvent" parent="Environment" unique_id=32247054 instance=ExtResource("3_itflf")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.0009508133, 0.015414238, 14.012944)
+
+[node name="Stage" type="Node3D" parent="." unique_id=969003849]
+
+[node name="EventSceneSpawner" type="Node" parent="." unique_id=1807847502 node_paths=PackedStringArray("spawn_parent", "scene_bindings")]
+script = ExtResource("27_event_scene_spawner")
+spawn_parent = NodePath("../Stage")
+scene_bindings = NodePath("../EventSceneBindings")
+
+[node name="Actor" type="Node" parent="." unique_id=342646419]
+script = ExtResource("26_event_animation_actor")
+
+[node name="EventSceneBindings" type="Node" parent="." unique_id=1020471631]
+script = ExtResource("2_scene_bindings")
+bindings = Dictionary[StringName, NodePath]({
+&"event_presentation": NodePath("../Actor"),
+&"event_spawner": NodePath("../EventSceneSpawner")
+})
+
+[node name="EventSceneController" type="Node" parent="." unique_id=137116673]
+script = ExtResource("1_u0car")
+event_definition = ExtResource("24_test_event")
+
+[node name="CameraContainer" type="Node" parent="." unique_id=733492058 node_paths=PackedStringArray("selected_camera")]
+script = ExtResource("4_lt62v")
+selected_camera = NodePath("VirtualCamera")
+
+[node name="VirtualCamera" type="Camera3D" parent="CameraContainer" unique_id=1107707823]
+physics_interpolation_mode = 2
+transform = Transform3D(-0.95731944, 0, -0.2890319, 0, 1, 0, 0.2890319, 0, -0.95731944, -1.5797986, 1.6798961, -1.6191579)
+current = true
+fov = 45.0
+script = ExtResource("5_06oh4")
+max_angle = 1.0

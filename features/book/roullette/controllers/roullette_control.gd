@@ -122,7 +122,7 @@ func _calculate_target() -> void:
 	_roulette_initial_rotation = roulette.global_rotation.y
 
 
-func _physics_process(delta: float) -> void:
+func _process(delta: float) -> void:
 	_time += delta
 	_phase_time += delta
 

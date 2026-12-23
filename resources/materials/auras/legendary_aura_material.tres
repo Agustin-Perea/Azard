@@ -3,7 +3,7 @@
 [ext_resource type="Shader" uid="uid://ds6wg4tjmy4t1" path="res://resources/materials/shaders/2D/aura_lava.gdshader" id="1_lqhrv"]
 
 [resource]
-render_priority = 0
+render_priority = -2
 shader = ExtResource("1_lqhrv")
 shader_parameter/color_aura = Color(0.94, 0.893, 0, 1)
 shader_parameter/radio_base = 0.16000000434012002

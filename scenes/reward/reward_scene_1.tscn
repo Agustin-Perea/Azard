@@ -2,7 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://di66ngq5c2ox2" path="res://resources/environment/test/EntornoArena.glb" id="1_63ntn"]
 [ext_resource type="Script" uid="uid://d132v2qp2fqu7" path="res://features/camera/camera_container.gd" id="2_oju7k"]
+[ext_resource type="PackedScene" uid="uid://bfwnmfio0kt73" path="res://resources/environment/test/TestEnvironment3.glb" id="2_ok01v"]
 [ext_resource type="Script" uid="uid://bkkwhauk12crs" path="res://features/camera/virtual_camera.gd" id="3_hvcr8"]
+[ext_resource type="PackedScene" uid="uid://pv4tkdlup8hf" path="res://resources/environment/test/TestEnvironmentEvent.glb" id="3_r3n7j"]
 [ext_resource type="Script" uid="uid://dc4hhb145qb45" path="res://scenes/reward/reward_scene_controller.gd" id="4_jotwu"]
 [ext_resource type="Material" uid="uid://cg5xvxt06rwwx" path="res://resources/environment/test/escenario.tres" id="7_2ew2o"]
 [ext_resource type="PackedScene" uid="uid://yr01earu6jnl" path="res://scenes/players/mage/player.tscn" id="8_3uxgq"]
@@ -21,23 +23,6 @@
 [ext_resource type="PackedScene" uid="uid://vcsa5d2tf3c0" path="res://resources/particles/item_shine.tscn" id="16_37njy"]
 [ext_resource type="Script" uid="uid://cdbltma4h4oj8" path="res://scenes/reward/audio_stream_player_cfg.gd" id="19_jnej0"]
 [ext_resource type="AudioStream" uid="uid://bqmhcdx3yymfl" path="res://resources/sounds/mult1.wav" id="20_lm5st"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8ibt7"]
-sky_top_color = Color(0.5803922, 0.7882353, 0.95686275, 1)
-sky_horizon_color = Color(0.61960787, 0.85882354, 0.9372549, 1)
-ground_bottom_color = Color(0.5803922, 0.7882353, 0.95686275, 1)
-ground_horizon_color = Color(0.61960787, 0.85882354, 0.9372549, 1)
-
-[sub_resource type="Sky" id="Sky_vt4cp"]
-sky_material = SubResource("ProceduralSkyMaterial_8ibt7")
-radiance_size = 0
-
-[sub_resource type="Environment" id="Environment_njiuf"]
-background_mode = 2
-sky = SubResource("Sky_vt4cp")
-ambient_light_source = 2
-ambient_light_color = Color(0.8089983, 0.8089983, 0.80899835, 1)
-reflected_light_source = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_isoin"]
 albedo_color = Color(0.40275747, 0.69517034, 0.19359463, 1)
@@ -84,7 +69,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.658, 0.086, 2)]
+"values": [Vector3(0.658, 0.086, 1.565)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -433,10 +418,10 @@ _data = {
 [node name="Environment" type="Node" parent="." unique_id=1416635751]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1431979176]
-environment = SubResource("Environment_njiuf")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=1896513646]
 transform = Transform3D(0.8737722, -0.213958, 0.4367426, 0, 0.8980276, 0.43993917, -0.4863354, -0.38440663, 0.78467155, 0, 5.866068, 0)
+visible = false
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
 light_specular = 0.0
@@ -450,6 +435,14 @@ mesh = SubResource("PlaneMesh_b6bnk")
 
 [node name="EntornoArena" parent="Environment" unique_id=1168665643 instance=ExtResource("1_63ntn")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.1361115, 8.76)
+visible = false
+
+[node name="TestEnvironment3" parent="Environment" unique_id=843306295 instance=ExtResource("2_ok01v")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 21.64692)
+visible = false
+
+[node name="TestEnvironmentEvent" parent="Environment" unique_id=32247054 instance=ExtResource("3_r3n7j")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.0009508133, 0.015414238, 14.012944)
 
 [node name="CameraContainer" type="Node3D" parent="." unique_id=1252865407 node_paths=PackedStringArray("selected_camera")]
 script = ExtResource("2_oju7k")
@@ -487,24 +480,24 @@ book_camera = NodePath("Player/BookCamera")
 
 [node name="Player" parent="RewardSceneController" unique_id=136977887 instance=ExtResource("8_3uxgq")]
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.069, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.24)
 
 [node name="BookCamera" type="Camera3D" parent="RewardSceneController/Player" unique_id=233727052]
 transform = Transform3D(-0.9486057, -0.31646043, -1.3832925e-08, 0, -4.371139e-08, 1, -0.31646043, 0.9486057, 4.1464872e-08, -0.35804647, 1.6068975, 0.32839847)
 fov = 45.0
 
 [node name="Chest" type="StaticBody3D" parent="RewardSceneController" unique_id=753759453]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.17337906, 8.778356)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.004755378, 8.778356)
 script = ExtResource("9_m01iw")
 metadata/_custom_type_script = "uid://b82ivoeru5iay"
 
 [node name="lower_chest" type="MeshInstance3D" parent="RewardSceneController/Chest" unique_id=2129971611]
-transform = Transform3D(1, 0, 0, 0, 0.9445262, 0, 0, 0, 1, 0, 0, 4.3235173)
+transform = Transform3D(1, 0, 0, 0, 0.99797845, 0, 0, 0, 1, 0, 0, 4.3235173)
 material_override = ExtResource("7_2ew2o")
 mesh = ExtResource("10_1th7b")
 
 [node name="upper_chest" type="MeshInstance3D" parent="RewardSceneController/Chest" unique_id=953716762]
-transform = Transform3D(1, 1.2494739e-16, 2.3032136e-16, -1.322858e-16, 0.9445262, -2.938736e-39, -2.3032136e-16, -2.877805e-32, 1, -7.57765e-18, 0.32014877, 4.0213804)
+transform = Transform3D(1, 1.3201836e-16, 2.3032136e-16, -1.3228578e-16, 0.99797845, 0, -2.3032136e-16, -3.0406648e-32, 1, -7.57765e-18, 0.3337541, 4.0213804)
 material_override = ExtResource("7_2ew2o")
 mesh = ExtResource("11_m01iw")
 
@@ -568,7 +561,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 1.6855956e-19, 0, 1, 0.00039672852, -0
 shape = SubResource("BoxShape3D_mqrrs")
 
 [node name="Sprite3D" type="Sprite3D" parent="RewardSceneController/Chest/PassiveItemChart" unique_id=298156761]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 2.5410988e-21, -1, -4.371139e-08, 0.658, 0.086, 2)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 3.3881318e-21, -1, -4.371139e-08, 0.658, 0.086, 1.565)
 visible = false
 pixel_size = 0.001
 texture = ExtResource("13_8dfyn")
@@ -589,7 +582,7 @@ emitting = false
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 9.244)
 
 [node name="Camera" type="Camera3D" parent="RewardSceneController/reward_camera" unique_id=726927106]
-transform = Transform3D(-0.338738, 1.15156716e-07, 0.9408808, -1.39868845e-08, 1, -1.2742805e-07, -0.9408808, -5.6324712e-08, -0.338738, 1.1221316, 1.5858417, 8.317983)
+transform = Transform3D(0.8878151, -0.11444735, 0.44574225, 7.264316e-07, 0.9685834, 0.24868892, -0.46020034, -0.22078946, 0.85992306, 2.3199186, 2.391728, 10.560406)
 fov = 31.785154
 near = 0.1
 far = 100.0

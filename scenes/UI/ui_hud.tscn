@@ -6,8 +6,12 @@
 [ext_resource type="Script" uid="uid://c5oc3w8c31xik" path="res://features/UI/2d_shop_description_chart.gd" id="3_6dbbq"]
 [ext_resource type="FontFile" uid="uid://ci3t3g0s2yxli" path="res://resources/fonts/FuzzyBubbles-Regular.ttf" id="3_topx2"]
 [ext_resource type="Script" uid="uid://blt5nunjgqmjj" path="res://features/UI/transition_control.gd" id="4_31jtf"]
+[ext_resource type="StyleBox" uid="uid://o4ejxg7skxdo" path="res://resources/UI_Buttons/UI_button/ui_button_style_box_flat.tres" id="5_1xbgt"]
 [ext_resource type="Script" uid="uid://dowooiad00ncy" path="res://features/UI/passive_items_control.gd" id="5_topx2"]
+[ext_resource type="Texture2D" uid="uid://cn4idu72xuhsh" path="res://resources/UI_icons/book.svg" id="5_wox0k"]
+[ext_resource type="StyleBox" uid="uid://c5w3nwn0j8xvq" path="res://resources/UI_Buttons/UI_button/ui_button_style_box_flat_pressed.tres" id="6_8krgj"]
 [ext_resource type="PackedScene" uid="uid://c6oq1rhmydd1m" path="res://features/items/passive_items/views/passive_item_panel.tscn" id="6_31jtf"]
+[ext_resource type="StyleBox" uid="uid://cejhq5p8w2ang" path="res://resources/UI_Buttons/UI_button/ui_button_style_box_flat_hover.tres" id="7_gu88q"]
 [ext_resource type="Script" uid="uid://c4ygisdvk40xj" path="res://features/UI/showFPS.gd" id="8_jvpr3"]
 [ext_resource type="Script" uid="uid://cj12v0vm6gvku" path="res://features/UI/resume_battle_control.gd" id="10_fv2b1"]
 [ext_resource type="StyleBox" uid="uid://dc461irh72xg" path="res://resources/UI_Buttons/button_box_flat.tres" id="11_xnsdj"]
@@ -31,13 +35,6 @@ corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jsid0"]
-bg_color = Color(0, 0, 0, 0.27450982)
-corner_radius_top_left = 180
-corner_radius_top_right = 180
-corner_radius_bottom_right = 180
-corner_radius_bottom_left = 180
 
 [sub_resource type="Gradient" id="Gradient_6jlm3"]
 colors = PackedColorArray(0.1764706, 0.06666667, 0.06666667, 0.1882353, 0.9411765, 0.35686275, 0.35686275, 0.6431373)
@@ -198,7 +195,6 @@ mouse_filter = 2
 script = ExtResource("1_kdbiy")
 
 [node name="SelectionButton" type="Button" parent="Control" unique_id=1151124999]
-visible = false
 texture_filter = 2
 layout_mode = 1
 anchors_preset = 2
@@ -210,10 +206,12 @@ offset_right = 273.0
 offset_bottom = -31.0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("6_8krgj")
+theme_override_styles/pressed = ExtResource("6_8krgj")
+theme_override_styles/hover = ExtResource("7_gu88q")
 text = "selection"
 
 [node name="BookButton" type="Button" parent="Control" unique_id=1334060315]
-visible = false
 texture_filter = 2
 layout_mode = 1
 anchors_preset = 3
@@ -228,9 +226,21 @@ offset_bottom = -26.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxFlat_jsid0")
-text = "book
-"
+theme_override_styles/normal = ExtResource("5_1xbgt")
+theme_override_styles/pressed = ExtResource("6_8krgj")
+theme_override_styles/hover = ExtResource("7_gu88q")
+icon_alignment = 1
+expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="Control/BookButton" unique_id=1587103117]
+custom_minimum_size = Vector2(136, 136)
+layout_mode = 0
+offset_left = 39.0
+offset_top = 46.0
+offset_right = 192.0
+offset_bottom = 183.37631
+texture = ExtResource("5_wox0k")
+expand_mode = 5
 
 [node name="MenuButton" type="Button" parent="Control" unique_id=879028870]
 texture_filter = 2
@@ -240,7 +250,9 @@ offset_top = 20.0
 offset_right = 170.0
 offset_bottom = 170.0
 theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxFlat_jsid0")
+theme_override_styles/normal = ExtResource("5_1xbgt")
+theme_override_styles/pressed = ExtResource("6_8krgj")
+theme_override_styles/hover = ExtResource("7_gu88q")
 text = "Menu
 "
 

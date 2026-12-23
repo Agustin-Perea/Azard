@@ -102,7 +102,7 @@ func _on_chip_dropped():
 	if !container.is_empty() and container.get("collider").is_in_group("table_container"):
 		var static_body_table = container.get("collider") as StaticBodyTable_
 		#esto obtiene cualquier cosa a veces
-		var index : int = static_body_table.calcular_indice_desde_posicion(container.get("position"))
+		var index : int = static_body_table.get_field_index_at(container.get("position"))
 		#print(index)
 		#print("lasfield entered: ",static_body_table.last_field_entered)
 		#print("data obtained: ",str(GameState.bet_field_models[index].number),str(GameState.bet_field_models[index].color))

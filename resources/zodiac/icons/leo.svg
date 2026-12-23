@@ -1,4 +1,45 @@
-<?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
-<svg width="800px" height="800px" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path fill-rule="evenodd" clip-rule="evenodd" d="M6.36074 4.19126C6.23086 3.02232 7.14588 2 8.32201 2C9.57833 2 10.5148 3.15839 10.2516 4.38682L8.71738 11.5463C8.22619 13.8385 9.97358 16 12.3178 16C14.3514 16 16 14.3514 16 12.3178V10H14V12.3178C14 13.2469 13.2469 14 12.3178 14C11.2469 14 10.4486 13.0125 10.673 11.9654L12.2072 4.80587C12.7372 2.33242 10.8516 0 8.32201 0C5.95386 0 4.11145 2.05845 4.37297 4.41212L4.7993 8.2491C4.39758 8.0884 3.95911 8 3.5 8C1.567 8 0 9.567 0 11.5C0 13.433 1.567 15 3.5 15C5.433 15 7 13.433 7 11.5V9.94461L6.36074 4.19126ZM5 11.5C5 10.6716 4.32843 10 3.5 10C2.67157 10 2 10.6716 2 11.5C2 12.3284 2.67157 13 3.5 13C4.32843 13 5 12.3284 5 11.5Z" fill="#000000"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+
+<svg
+   width="800px"
+   height="800px"
+   viewBox="0 0 16 16"
+   fill="none"
+   version="1.1"
+   id="svg19321"
+   sodipodi:docname="leo.svg"
+   inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs19325" />
+  <sodipodi:namedview
+     id="namedview19323"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     showgrid="false"
+     inkscape:zoom="0.7327394"
+     inkscape:cx="223.81763"
+     inkscape:cy="352.10335"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg19321" />
+  <path
+     fill-rule="evenodd"
+     clip-rule="evenodd"
+     d="M 6.4558196,4.4121727 C 6.3334728,3.311033 7.1954203,2.3480091 8.3033329,2.3480091 c 1.1834516,0 2.0656051,1.0912016 1.8176711,2.2483808 L 8.6757709,11.340609 c -0.4627003,2.159249 1.1833385,4.195379 3.3915901,4.195379 1.915648,0 3.468627,-1.552979 3.468627,-3.468627 V 9.883997 h -1.883997 v 2.183364 c 0,0.875211 -0.709419,1.58463 -1.58463,1.58463 -1.008786,0 -1.760784,-0.930224 -1.549399,-1.91659 L 11.963176,4.9911344 C 12.462435,2.6611483 10.686203,0.46401217 8.3033329,0.46401217 c -2.2307937,0 -3.9663411,1.93905673 -3.7199896,4.15621033 L 4.9849455,8.2346518 C 4.6065258,8.0832727 4.1934878,8 3.7610069,8 1.9401238,8 0.46401217,9.4761116 0.46401217,11.296995 c 0,1.820883 1.47611163,3.296994 3.29699473,3.296994 1.820883,0 3.2969946,-1.476111 3.2969946,-3.296994 V 9.8318197 Z m -1.281815,6.8848223 c 0,-0.780352 -0.6326179,-1.412998 -1.4129977,-1.412998 -0.7803799,0 -1.4129978,0.632646 -1.4129978,1.412998 0,0.780351 0.6326179,1.412997 1.4129978,1.412997 0.7803798,0 1.4129977,-0.632646 1.4129977,-1.412997 z"
+     fill="#000000"
+     id="path19319"
+     style="stroke:#ffffff;stroke-width:0.6;stroke-dasharray:none;stroke-opacity:1" />
 </svg>

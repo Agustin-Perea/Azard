@@ -32,3 +32,10 @@ func get_random_bet_field_model() -> BetFieldModel:
 			new_item.color = Constants.BET_FIELD_COLOR.GREEN
 	
 	return new_item
+
+
+func get_rng_state() -> int:
+	return rng.state
+
+func set_rng_state(state: int) -> void:
+	rng.state = state

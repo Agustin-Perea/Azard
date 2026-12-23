@@ -1,4 +1,4 @@
-extends Node3D
+extends Node
 @onready var TransitionCamera: VirtualCamera = $VirtualCamera
 @export var selected_camera: Camera3D 
 
@@ -6,17 +6,23 @@ var TransitionTween: Tween
 var TransitionZoomTween: Tween
 var TransitionOffsetTween: Tween
 
+## Para aplicar camara instantanea sin transicion 
 @export var modo_cinematico_activo:bool = false
 var camara_actual_indice: int = 0
 
 @export var transition_time : float = .5
 
+var ShakeTween: Tween
+var shake_noise := FastNoiseLite.new()
+var shake_seed := 0.0
 
 func _ready() -> void:
 	_change_camera(selected_camera)
 	UiEventBus.changeCamera.connect(_change_camera)
 	UiEventBus.frame_freeze.connect(_frame_freeze)
 	UiEventBus.apply_camera_shake.connect(_apply_shake)
+	shake_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
+	shake_noise.frequency = 2.0
 
 var transition_weight: float = 1.0 # 1.0 significa "totalmente pegado a la cámara"
 		
@@ -24,42 +30,44 @@ var transition_weight: float = 1.0 # 1.0 significa "totalmente pegado a la cáma
 func _process(delta: float) -> void:
 	if selected_camera:
 		if transition_weight < 1.0:
-			# 2. APLICAR EL SMOOTH (Ease In Out / Sinusoidal)
-			# Transformamos el peso lineal en un peso curvo
-			var smooth_weight = Tween.interpolate_value(
-				0.0,                # Valor inicial
-				1.0,                # Cambio total (delta)
-				transition_weight,  # Tiempo transcurrido (nuestro peso 0-1)
-				1.0,                # Duración total (1.0 porque nuestro peso es 0-1)
-				Tween.TRANS_SINE,   # Tipo de curva (SINE, CUBIC, QUINT, etc)
-				Tween.EASE_IN_OUT   # Suavizado al inicio y al final
-			)
-
-			# 3. INTERPOLACIÓN REAL
-			# Interpolamos desde donde empezamos hacia donde está la cámara AHORA
 			var target_now = selected_camera.global_transform
-			TransitionCamera.target_transform = start_transform.interpolate_with(target_now, smooth_weight)
+			
+			# Separamos Posición y Rotación (Quaternions)
+			var new_transform = Transform3D()
+			
+			# 1. Lerp de posición
+			new_transform.origin = start_transform.origin.lerp(target_now.origin, transition_weight)
+			
+			# 2. Slerp (Spherical Lerp) de rotación usando Quaternions
+			var start_quat = start_transform.basis.get_rotation_quaternion()
+			var target_quat = target_now.basis.get_rotation_quaternion()
+			new_transform.basis = Basis(start_quat.slerp(target_quat, transition_weight))
+			
+			TransitionCamera.target_transform = new_transform
 		else:
-			# Una vez terminado, seguimiento 1:1 sin cálculos extra
 			TransitionCamera.target_transform = selected_camera.global_transform
 		
-var start_transform: Transform3D # Necesitamos saber de dónde venimos para el Lerp
+var start_transform: Transform3D
 
 func _change_camera(desired_camera: Camera3D, time: float = self.transition_time) -> void:
 	if TransitionTween:
 		TransitionTween.kill()
 
-	# 1. Guardamos el punto de partida actual para la transición
 	start_transform = TransitionCamera.target_transform
 	selected_camera = desired_camera
 	transition_weight = 0.0 
 	
-
 	TransitionTween = create_tween()
-	# Animamos el peso de forma lineal, la curva la aplicaremos en el _process
-	TransitionTween.tween_property(self, "transition_weight", 1.0, time)
-	TransitionTween.parallel().tween_property(TransitionCamera, "fov", desired_camera.fov * TransitionCamera.fov_scale, time)
-
+	
+	# Al quitar el TWEEN_PROCESS_PHYSICS, el Tween vuelve a correr en _process (FPS visuales)
+	TransitionTween.tween_property(self, "transition_weight", 1.0, time)\
+		.set_trans(Tween.TRANS_CUBIC)\
+		.set_ease(Tween.EASE_IN_OUT)
+	
+	TransitionTween.parallel().tween_property(TransitionCamera, "fov", desired_camera.fov * TransitionCamera.fov_scale, time)\
+		.set_trans(Tween.TRANS_CUBIC)\
+		.set_ease(Tween.EASE_IN_OUT)
+		
 func _apply_instant_camera(cam: Camera3D) -> void:
 	#TransitionCamera.global_transform = cam.global_transform
 	cam.force_update_transform()
@@ -68,7 +76,7 @@ func _apply_instant_camera(cam: Camera3D) -> void:
 	modo_cinematico_activo = true
 	TransitionCamera.force_update_transform()
 
-var ShakeTween: Tween
+
 func _frame_freeze(timescale: float, duration: float) -> void:
 	# Guardamos la escala previa
 	
@@ -83,21 +91,26 @@ func _apply_shake(strength: float, duration: float, frequency: float = 30.0):
 	if ShakeTween:
 		ShakeTween.kill()
 	
-	# Creamos el tween
 	ShakeTween = create_tween()
 	ShakeTween.set_speed_scale(Engine.time_scale)
-	# El tween ignora el Engine.time_scale
-	#ShakeTween.set_speed_scale(1.0 / Engine.time_scale if Engine.time_scale > 0 else 1.0)
-	# Alternativamente en Godot 4.x puedes usar:
 	ShakeTween.bind_node(self).set_process_mode(Tween.TWEEN_PROCESS_IDLE)
-	# Pero lo más fiable para "Real Time" puro es:
 	ShakeTween.set_ignore_time_scale(true) 
+	
 
 	var total_steps = int(duration * frequency)
 	var time_per_step = duration / total_steps
 	@warning_ignore("integer_division")
 	var half_steps = total_steps / 2 
 	
+	# 1. Configurar el generador de ruido
+	var noise := FastNoiseLite.new()
+	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
+	noise.seed = randi() # Semilla aleatoria para que cada shake sea único
+	noise.frequency = 0.5 # Controla la "rugosidad" del ruido
+	
+	var noise_time: float = 0.0
+	var noise_speed: float = 15.0 # Qué tan rápido se mueve a través del ruido
+
 	for i in range(total_steps):
 		var current_strength: float
 		if i < half_steps:
@@ -106,15 +119,21 @@ func _apply_shake(strength: float, duration: float, frequency: float = 30.0):
 			var decay_factor = float(total_steps - i) / float(total_steps - half_steps)
 			current_strength = strength * decay_factor
 		
-		var random_direction = Vector3(
-			randf_range(-1, 1),
-			randf_range(-1, 1),
-			randf_range(-1, 1)
-		).normalized()
+		# 2. Muestrear el ruido avanzando en el tiempo
+		noise_time += time_per_step * noise_speed
 		
-		var target_offset = random_direction * current_strength
+		# Usamos offsets grandes (+100, +200) para que los ejes X, Y y Z 
+		# muestreen partes distintas del ruido y no se muevan en diagonal perfecta.
+		var nx = noise.get_noise_1d(noise_time)
+		var ny = noise.get_noise_1d(noise_time + 100.0)
+		var nz = noise.get_noise_1d(noise_time + 200.0)
 		
-		# Animamos el offset
-		ShakeTween.tween_property(TransitionCamera, "shake_offset", target_offset, time_per_step)
+		var target_offset = Vector3(nx, ny, nz) * current_strength
+		
+		# 3. Aplicar transición suave (SINE) entre los puntos de ruido
+		ShakeTween.tween_property(TransitionCamera, "shake_offset", target_offset, time_per_step)\
+			.set_trans(Tween.TRANS_SINE)
 	
-	ShakeTween.tween_property(TransitionCamera, "shake_offset", Vector3.ZERO, time_per_step).set_trans(Tween.TRANS_CUBIC)
+	ShakeTween.tween_property(TransitionCamera, "shake_offset", Vector3.ZERO, time_per_step)\
+		.set_trans(Tween.TRANS_CUBIC)\
+		.set_ease(Tween.EASE_OUT)

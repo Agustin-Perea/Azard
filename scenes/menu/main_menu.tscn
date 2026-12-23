@@ -4,9 +4,10 @@
 [ext_resource type="FontFile" uid="uid://ci3t3g0s2yxli" path="res://resources/fonts/FuzzyBubbles-Regular.ttf" id="2_qgo02"]
 [ext_resource type="FontFile" uid="uid://dk8qd4ll5xlvx" path="res://resources/fonts/FuzzyBubbles-Bold.ttf" id="3_vovv2"]
 [ext_resource type="AudioStream" uid="uid://t5w7kqusfyuv" path="res://resources/sounds/click menu.wav" id="4_1k4da"]
-[ext_resource type="PackedScene" uid="uid://di66ngq5c2ox2" path="res://resources/environment/test/EntornoArena.glb" id="5_bbqo6"]
-[ext_resource type="Material" uid="uid://cg5xvxt06rwwx" path="res://resources/environment/test/escenario.tres" id="6_d4hu8"]
 [ext_resource type="Script" uid="uid://bbrp1q78cfth1" path="res://resources/main_menu/views/camera_3d.gd" id="7_p1nwe"]
+[ext_resource type="PackedScene" uid="uid://bfwnmfio0kt73" path="res://resources/environment/test/TestEnvironment3.glb" id="7_qgo02"]
+[ext_resource type="Shader" uid="uid://je6qwst3mvu" path="res://scenes/menu/star.gdshader" id="9_1k4da"]
+[ext_resource type="Texture2D" uid="uid://bugn2h6jrqhue" path="res://resources/materials/imported textures/kenney_particle-pack/PNG (Transparent)/star_08.png" id="10_bbqo6"]
 
 [sub_resource type="Gradient" id="Gradient_bg"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -107,6 +108,38 @@ ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 0.5
 reflected_light_source = 1
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d4hu8"]
+render_priority = 0
+shader = ExtResource("9_1k4da")
+shader_parameter/star_color = Color(1, 1, 1, 1)
+shader_parameter/scale = 7500.0
+shader_parameter/circle_ratio = 0.0
+shader_parameter/decay_magnitude = 0.0499999988824
+shader_parameter/rotate_speed = -0.1000223497647994
+shader_parameter/time_speed = 1.0
+shader_parameter/frequency_base = 0.67999998480064
+shader_parameter/frequency_disturbance_scale = 0.02999999932944
+shader_parameter/stop_shine = false
+shader_parameter/star_detail_x = 0.001
+shader_parameter/star_detail_y = 0.001
+shader_parameter/alpha_boost = 2.5
+
+[sub_resource type="Gradient" id="Gradient_1k4da"]
+offsets = PackedFloat32Array(0.41666666, 0.5037879)
+colors = PackedColorArray(0.7488, 0.86496, 0.96, 0.3529412, 0.703, 0.8388501, 0.95, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cfu6f"]
+gradient = SubResource("Gradient_1k4da")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bbqo6"]
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("GradientTexture2D_cfu6f")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_d4hu8"]
+size = Vector2(139.08, 59.965)
+
 [node name="MainMenu" type="Control" unique_id=359583470]
 texture_filter = 2
 layout_mode = 3
@@ -166,14 +199,14 @@ color = Color(0.913725, 0.929412, 0.733333, 0.22)
 [node name="Title" type="RichTextLabel" parent="." unique_id=770756657]
 clip_contents = false
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -290.0
-offset_top = 169.0
-offset_right = 290.0
-offset_bottom = 282.0
-grow_horizontal = 2
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 246.0
+offset_top = -388.0
+offset_right = 826.0
+offset_bottom = -275.0
+grow_vertical = 2
 size_flags_vertical = 3
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(1, 1, 1, 0.45)
@@ -191,16 +224,13 @@ vertical_alignment = 1
 
 [node name="MenuContent" type="VBoxContainer" parent="." unique_id=7134171]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = 4
 anchor_top = 0.5
-anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -290.0
-offset_top = -152.0
-offset_right = 290.0
-offset_bottom = 296.0
-grow_horizontal = 2
+offset_left = 197.0
+offset_top = -280.0
+offset_right = 790.0
+offset_bottom = 280.0
 grow_vertical = 2
 alignment = 1
 
@@ -482,14 +512,8 @@ stream = ExtResource("4_1k4da")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=878754541]
 
-[node name="EntornoArena" parent="Node3D" unique_id=1168665643 instance=ExtResource("5_bbqo6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05552146, 0, 0.61894584)
-
-[node name="Suelo" parent="Node3D/EntornoArena" index="0" unique_id=2126568144]
-material_override = ExtResource("6_d4hu8")
-
 [node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=1277044605]
-transform = Transform3D(1, 0, 0, 0, 0.9808533, 0.19474795, 0, -0.19474795, 0.9808533, 0, 4.237, 14.522)
+transform = Transform3D(0.8852075, 0.051309932, 0.46235806, 0.042817976, 0.98069286, -0.190809, -0.46322167, 0.18870278, 0.8659197, 0.745031, -2.1301875, -8.643549)
 current = true
 fov = 45.0
 script = ExtResource("7_p1nwe")
@@ -508,6 +532,21 @@ light_specular = 0.0
 light_bake_mode = 1
 sky_mode = 1
 
+[node name="TestEnvironment3" parent="Node3D" unique_id=639249953 instance=ExtResource("7_qgo02")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.4002523, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="Node3D" unique_id=286246217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5475583, 4.847757, -28.817818)
+material_override = SubResource("ShaderMaterial_d4hu8")
+gi_mode = 0
+pixel_size = 0.015
+texture = ExtResource("10_bbqo6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1605240941]
+transform = Transform3D(1, -8.7386e-08, 8.995832e-08, 8.7386e-08, -0.029003292, -0.9995793, 8.995832e-08, 0.9995793, -0.029003292, 1.6205013e-06, -6.233199, -18.520462)
+material_override = SubResource("StandardMaterial3D_bbqo6")
+mesh = SubResource("PlaneMesh_d4hu8")
+
 [connection signal="pressed" from="MenuContent/Buttons/ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="MenuContent/Buttons/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="MenuContent/Buttons/HelpButton" to="." method="_on_help_button_pressed"]
@@ -515,5 +554,3 @@ sky_mode = 1
 [connection signal="pressed" from="HelpOverlay/Panel/Margin/Content/Header/BackButton" to="." method="_on_help_back_button_pressed"]
 [connection signal="pressed" from="ConfirmOverlay/Panel/Content/Buttons/CancelNewRunButton" to="." method="_on_cancel_new_run_button_pressed"]
 [connection signal="pressed" from="ConfirmOverlay/Panel/Content/Buttons/ConfirmNewRunButton" to="." method="_on_confirm_new_run_button_pressed"]
-
-[editable path="Node3D/EntornoArena"]

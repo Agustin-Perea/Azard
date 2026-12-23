@@ -1,4 +1,45 @@
-<?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
-<svg width="800px" height="800px" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path fill-rule="evenodd" clip-rule="evenodd" d="M0 1H1C1.91694 1 2.73781 1.41138 3.28809 2.05964C4.00095 1.40184 4.95354 1 6 1C8.20914 1 10 2.79086 10 5V7.53513C10.5883 7.19479 11.2714 7 12 7C14.2091 7 16 8.79086 16 11C16 13.2091 14.2091 15 12 15C10.8053 15 9.73295 14.4762 9 13.6458C8.26706 14.4762 7.19469 15 6 15V13C7.10457 13 8 12.1046 8 11V5C8 3.89543 7.10457 3 6 3C4.89543 3 4 3.89543 4 5V13H2V4C2 3.44772 1.55228 3 1 3H0V1ZM10 11C10 12.1046 10.8954 13 12 13C13.1046 13 14 12.1046 14 11C14 9.89543 13.1046 9 12 9C10.8954 9 10 9.89543 10 11Z" fill="#000000"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+
+<svg
+   width="800px"
+   height="800px"
+   viewBox="0 0 16 16"
+   fill="none"
+   version="1.1"
+   id="svg20305"
+   sodipodi:docname="capricorn.svg"
+   inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs20309" />
+  <sodipodi:namedview
+     id="namedview20307"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     showgrid="false"
+     inkscape:zoom="0.7327394"
+     inkscape:cx="189.69909"
+     inkscape:cy="383.49241"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg20305" />
+  <path
+     fill-rule="evenodd"
+     clip-rule="evenodd"
+     d="M 0.35483284,1.3120819 H 1.3104787 c 0.87627,0 1.660731,0.3930394 2.1866039,1.0123979 0.6812417,-0.6284732 1.5915804,-1.0123979 2.5916256,-1.0123979 2.1111556,0 3.8225836,1.7110178 3.8225836,3.8216675 V 7.5558553 C 10.473498,7.2306888 11.1263,7.0445831 11.822584,7.0445831 c 2.111117,0 3.822583,1.7110179 3.822583,3.8216679 0,2.110611 -1.711466,3.821667 -3.822583,3.821667 -1.141711,0 -2.1664974,-0.500447 -2.8669381,-1.293825 -0.7004311,0.793378 -1.7252371,1.293825 -2.8669377,1.293825 V 12.777084 C 7.144286,12.777084 8,11.921604 8,10.866251 V 5.1337494 C 8,4.0784246 7.144286,3.2229156 6.0887082,3.2229156 c -1.0555778,0 -1.9112918,0.855509 -1.9112918,1.9108338 V 12.777084 H 2.2661246 V 4.1783325 c 0,-0.5276576 -0.4278617,-0.9554169 -0.9556459,-0.9554169 H 0.35483284 Z M 9.9112918,10.866251 c 0,1.055353 0.8556852,1.910833 1.9112922,1.910833 1.055606,0 1.911291,-0.85548 1.911291,-1.910833 0,-1.0553252 -0.855685,-1.9108342 -1.911291,-1.9108342 -1.055607,0 -1.9112922,0.855509 -1.9112922,1.9108342 z"
+     fill="#000000"
+     id="path20303"
+     style="stroke:#ffffff;stroke-width:0.6;stroke-dasharray:none;stroke-opacity:1" />
 </svg>

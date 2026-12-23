@@ -17,6 +17,7 @@
 [ext_resource type="ArrayMesh" uid="uid://buumidd3pf0wc" path="res://resources/book/model/button.tres" id="11_nq47p"]
 [ext_resource type="Script" uid="uid://b82ivoeru5iay" path="res://core/utils/3d_button.gd" id="11_vvjhm"]
 [ext_resource type="ArrayMesh" uid="uid://d1lqjlfn3aqk1" path="res://resources/book/model/bet_field.tres" id="11_wal6i"]
+[ext_resource type="Script" uid="uid://cexay4wxkmapg" path="res://features/balls/views/trail_2d.gd" id="12_7qfsm"]
 [ext_resource type="PackedScene" uid="uid://pwvj2b7jvycd" path="res://features/book/chips/views/bet_chip.tscn" id="12_mpnxt"]
 [ext_resource type="Script" uid="uid://olyep6uxfgnp" path="res://features/book/table/view/table_fields.gd" id="12_ve5xc"]
 [ext_resource type="Material" uid="uid://1crwyi8fnf3x" path="res://resources/materials/reroll_button_shader_material.tres" id="13_8qbf8"]
@@ -32,12 +33,22 @@
 [ext_resource type="ArrayMesh" uid="uid://baeoiakx8vtop" path="res://resources/book/model/outline.tres" id="19_5lkav"]
 [ext_resource type="PackedScene" uid="uid://bisvvkie0uri" path="res://features/balls/views/ball_description.tscn" id="19_8qbf8"]
 [ext_resource type="Material" uid="uid://b3ne55hnycjy" path="res://resources/book/materials/book_material_.tres" id="19_khsg3"]
+[ext_resource type="Script" uid="uid://f1yftt7qwhe2" path="res://core/utils/MoveableElements/MoveableElement.gd" id="21_u3217"]
+[ext_resource type="Material" uid="uid://cubiw0r7c8fll" path="res://resources/materials/bet_field_shader_material.tres" id="30_ac6gq"]
 [ext_resource type="Script" uid="uid://bpnpxn7guvk3l" path="res://resources/book/pop_up_indicator.gd" id="34_ac6gq"]
 [ext_resource type="FontFile" uid="uid://ci3t3g0s2yxli" path="res://resources/fonts/FuzzyBubbles-Regular.ttf" id="34_f2bku"]
+[ext_resource type="Script" uid="uid://bdguhjaigm24j" path="res://features/UI/bet_field_chart.gd" id="36_2w6kk"]
+[ext_resource type="StyleBox" uid="uid://d36opfdw4o5v7" path="res://resources/UI_Buttons/small_button_box_flat_focus.tres" id="37_eh1d0"]
+[ext_resource type="StyleBox" uid="uid://4gti6y8vdg41" path="res://resources/UI_Buttons/small_button_box_flat_pressed.tres" id="38_0bnx2"]
+[ext_resource type="StyleBox" uid="uid://b3psta2s7wsw8" path="res://resources/UI_Buttons/small_button_box_flat_hover.tres" id="39_ucpi5"]
 [ext_resource type="Animation" uid="uid://da2vuocd4vrog" path="res://resources/book/animations/RESET.res" id="39_vh2hp"]
 [ext_resource type="Animation" uid="uid://ugkukrqx7tr" path="res://resources/book/animations/book_close.res" id="40_2w6kk"]
+[ext_resource type="PackedScene" uid="uid://cr8stp6spgjpd" path="res://features/UI/scenes/ball_rect.tscn" id="40_78p7w"]
 [ext_resource type="Animation" uid="uid://csb3peqf73yhh" path="res://resources/book/animations/book_open.res" id="41_eh1d0"]
+[ext_resource type="Material" uid="uid://ltu7d66p13qp" path="res://resources/materials/auras/2d/epic_aura_material_2d.tres" id="41_u3217"]
 [ext_resource type="AnimationLibrary" uid="uid://by8ay17fwfqj6" path="res://resources/book/animations/book_animations.res" id="42_0bnx2"]
+[ext_resource type="Shader" uid="uid://clbskvlmjbahu" path="res://resources/materials/shaders/2D/ball_2d.gdshader" id="42_7qfsm"]
+[ext_resource type="Texture2D" uid="uid://l3aansavh1a4" path="res://resources/economy/coin.png" id="43_qlk6g"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_liidn"]
 radius = 0.34764636
@@ -58,6 +69,15 @@ disable_fog = true
 disable_specular_occlusion = true
 albedo_color = Color(0.71160364, 0.36466023, 1, 1)
 
+[sub_resource type="Curve" id="Curve_qlk6g"]
+bake_resolution = 10
+_data = [Vector2(0.007936507, 0.99533373), 0.0, 0.1375201, 0, 0, Vector2(0.99206346, 0), -1.8557184, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_7qfsm"]
+offsets = PackedFloat32Array(0.15450644, 0.22532189)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_nq47p"]
 size = Vector3(0.33395386, 0.08807373, 0.22705078)
 
@@ -72,6 +92,45 @@ anti_aliasing = false
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_4a5wc"]
 viewport_path = NodePath("left_cover/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u3217"]
+shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.41960785, 0.26666668, 0.36862746, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_7qfsm"]
+radius = 0.13
+height = 0.001
+radial_segments = 12
+rings = 2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2w6kk"]
+radius = 0.120745204
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ggoqw"]
+content_margin_left = 22.0
+content_margin_top = 16.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+bg_color = Color(0.19, 0.0836, 0.15807998, 0.5803922)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1, 0.82400006, 0.120000005, 0.67058825)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nrq1u"]
+shader = ExtResource("42_7qfsm")
+shader_parameter/albedo = Color(0.3882353, 0.99607843, 0.5568628, 1)
+shader_parameter/usar_textura = false
+shader_parameter/textura_esfera = ExtResource("43_qlk6g")
+shader_parameter/radio = 0.40000001574012
+shader_parameter/rotacion = Vector2(0, 0)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h1i5i"]
 size = Vector3(0.3583716, 0.051433593, 1.9744599)
@@ -495,6 +554,22 @@ shadow_mesh = SubResource("ArrayMesh_aledu")
 [sub_resource type="ViewportTexture" id="ViewportTexture_f2bku"]
 viewport_path = NodePath("Temp/DamagePopUp/SubViewport")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_78p7w"]
+content_margin_left = 22.0
+content_margin_top = 16.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+bg_color = Color(0.16, 0.08, 0.12666664, 0.6509804)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5516349, 0.41106838, 1, 0.53333336)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8qbf8"]
 _data = {
 &"RESET": ExtResource("39_vh2hp"),
@@ -543,12 +618,14 @@ velocidad = 2.0
 
 [node name="RerollLabel" type="Label3D" parent="left_cover/Score Area" unique_id=26818016]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.385322, 0, -1.8504446)
+double_sided = false
 modulate = Color(0.3529412, 0.1764706, 0.2784314, 1)
 text = "Rerolls"
 font_size = 20
 
 [node name="RerollCount" type="Label3D" parent="left_cover/Score Area" unique_id=1235283512]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.3881673, 0.01483047, -1.6339815)
+double_sided = false
 modulate = Color(0.9490196, 0.03137255, 0.52156866, 1)
 text = "3/3
 "
@@ -556,6 +633,7 @@ font_size = 20
 
 [node name="TurnCount" type="Label3D" parent="left_cover/Score Area" unique_id=1755514257]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.30687296, 0.01483047, -1.6339815)
+double_sided = false
 modulate = Color(0.9490196, 0.03137255, 0.52156866, 1)
 text = "0
 
@@ -564,29 +642,34 @@ font_size = 20
 
 [node name="TurnLabel" type="Label3D" parent="left_cover/Score Area" unique_id=1902259147]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.3053943, 0.0038767457, -1.8504446)
+double_sided = false
 modulate = Color(0.3529412, 0.1764706, 0.2784314, 1)
 text = "book_btn_Turn"
 font_size = 20
 
 [node name="BaseLabel" type="Label3D" parent="left_cover/Score Area" unique_id=1758804665]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.9347546, 0.0038767457, -0.9705792)
+double_sided = false
 modulate = Color(0.9884754, 0.99183387, 0.94533116, 1)
 text = "1"
 horizontal_alignment = 2
 
 [node name="MultLabel" type="Label3D" parent="left_cover/Score Area" unique_id=2120168629]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.7840972, 0.0038767457, -0.9705792)
+double_sided = false
 modulate = Color(0.9882353, 0.99215686, 0.94509804, 1)
 text = "1"
 horizontal_alignment = 0
 
 [node name="XLabel" type="Label3D" parent="left_cover/Score Area" unique_id=935635680]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.8526306, 0.0038767457, -0.9705792)
+double_sided = false
 modulate = Color(0.9882353, 0.99215686, 0.94509804, 1)
 text = "x"
 
 [node name="TotalLabel" type="Label3D" parent="left_cover/Score Area" unique_id=362840143]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.8538705, 0.0038767457, -0.6667943)
+double_sided = false
 modulate = Color(0.18039216, 0.18039216, 0.18039216, 1)
 text = "0"
 
@@ -606,6 +689,7 @@ mesh = ExtResource("3_uxei4")
 [node name="MultiMesh_Fields" type="MultiMeshInstance3D" parent="left_cover/Roulette" unique_id=607524826]
 multimesh = SubResource("MultiMesh_uxei4")
 script = ExtResource("4_uxei4")
+prebake_label_preview = true
 pos_inicial_label_0 = Vector3(0.016, 0, -0.174)
 
 [node name="Labels" type="Node3D" parent="left_cover/Roulette" unique_id=962734100]
@@ -613,194 +697,247 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.045, 0)
 
 [node name="0" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=679519683]
 transform = Transform3D(0.9961947, 0.08715574, 0, -0.01303286, 0.14896628, 0.98875636, 0.08617579, -0.9849939, 0.14953531, 0.016, 0, -0.174)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="1" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1866602058]
 transform = Transform3D(0.96730155, 0.25236684, -0.02527159, -0.01303286, 0.14896628, 0.98875636, 0.25329396, -0.95609623, 0.14738439, 0.045176, 0, -0.16879316)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="2" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1363085713]
 transform = Transform3D(0.910581, 0.41031787, -0.049816165, -0.01303286, 0.14896628, 0.98875636, 0.4131253, -0.8996935, 0.14099348, 0.07305236, 0, -0.15873045)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="3" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1968298471]
 transform = Transform3D(0.82766455, 0.5564647, -0.07292762, -0.01303286, 0.14896628, 0.98875636, 0.5610718, -0.8174081, 0.13054644, 0.098827146, 0, -0.14410132)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="4" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=2112719303]
 transform = Transform3D(0.7209378, 0.6866031, -0.09394108, -0.01303286, 0.14896628, 0.98875636, 0.6928773, -0.71160746, 0.11634382, 0.121758856, 0, -0.1253267)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="5" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=193360496]
 transform = Transform3D(0.5934709, 0.7969892, -0.11225203, -0.01303286, 0.14896628, 0.98875636, 0.80475, -0.5853351, 0.0987942, 0.14118777, 0, -0.10294663)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="6" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1294816367]
 transform = Transform3D(0.44893098, 0.88444734, -0.12733367, -0.01303286, 0.14896628, 0.98875636, 0.8934714, -0.44222385, 0.07840246, 0.15655498, 0, -0.077605)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="7" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1655179407]
 transform = Transform3D(0.291476, 0.9464616, -0.13875218, -0.01303286, 0.14896628, 0.98875636, 0.9564894, -0.28639042, 0.055755198, 0.1674184, 0, -0.050030787)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="8" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1959058477]
 transform = Transform3D(0.12563594, 0.9812479, -0.14617904, -0.01303286, 0.14896628, 0.98875636, 0.99199086, -0.12231819, 0.031503987, 0.17346548, 0, -0.021017302)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="9" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1798870751]
 transform = Transform3D(-0.043818437, 0.98780537, -0.14940058, -0.01303286, 0.14896628, 0.98875636, 0.99895453, 0.04527288, 0.0063464595, 0.17452228, 0, 0.008600814)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="10" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=36075350]
 transform = Transform3D(-0.21201235, 0.96594554, -0.14832415, -0.01303286, 0.14896628, 0.98875636, 0.9771801, 0.21156165, -0.018993659, 0.1705584, 0, 0.03797152)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="11" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1577196336]
 transform = Transform3D(-0.37410694, 0.91629726, -0.1429807, -0.01303286, 0.14896628, 0.98875636, 0.927294, 0.37176412, -0.04378735, 0.16168785, 0, 0.06624983)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="12" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1578261034]
 transform = Transform3D(-0.5254392, 0.84028864, -0.13352394, -0.01303286, 0.14896628, 0.98875636, 0.8507314, 0.5212716, -0.06732136, 0.14816582, 0, 0.092622265)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="13" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1437088043]
 transform = Transform3D(-0.6616555, 0.7401065, -0.120225966, -0.01303286, 0.14896628, 0.98875636, 0.7496947, 0.65578294, -0.088918656, 0.13038138, 0, 0.116330124)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="14" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=348641680]
 transform = Transform3D(-0.7788373, 0.6186328, -0.10346928, -0.01303286, 0.14896628, 0.98875636, 0.6270906, 0.7714288, -0.107957944, 0.10884604, 0, 0.1366914)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="15" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=2147427500]
 transform = Transform3D(-0.87361324, 0.47936225, -0.08373599, -0.01303286, 0.14896628, 0.98875636, 0.48644632, 0.86488193, -0.12389146, 0.08417943, 0, 0.15312028)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="16" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1545380989]
 transform = Transform3D(-0.943257, 0.32630134, -0.06159377, -0.01303286, 0.14896628, 0.98875636, 0.33180794, 0.93345404, -0.13626085, 0.057091143, 0, 0.16514419)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="17" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1209827146]
 transform = Transform3D(-0.98576486, 0.16385333, -0.037679616, -0.01303286, 0.14896628, 0.98875636, 0.16762403, 0.9751724, -0.14471026, 0.028360449, 0, 0.17241718)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="18" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=2125463887]
 transform = Transform3D(-0.99991417, -0.0033084229, -0.012681482, -0.01303286, 0.14896628, 0.98875636, -0.0013821125, 0.98883677, -0.1489966, -0.0011861287, 0, 0.17473006)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="19" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=445719250]
 transform = Transform3D(-0.9852977, -0.17037524, 0.0126815075, -0.01303286, 0.14896628, 0.98875636, -0.17034873, 0.9740541, -0.1489966, -0.030698624, 0, 0.17201626)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="20" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=692046568]
 transform = Transform3D(-0.94233596, -0.33254045, 0.03767964, -0.01303286, 0.14896628, 0.98875636, -0.33441448, 0.9312497, -0.14471024, -0.05932793, 0, 0.16435386)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="21" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=831596937]
 transform = Transform3D(-0.872265, -0.48513907, 0.061593797, -0.01303286, 0.14896628, 0.98875636, -0.4888598, 0.8616548, -0.13626082, -0.086250484, 0, 0.15196331)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="22" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=825270074]
 transform = Transform3D(-0.7771006, -0.62378114, 0.08373602, -0.01303286, 0.14896628, 0.98875636, -0.62924147, 0.7672719, -0.12389145, -0.11069178, 0, 0.13520108)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="23" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1534223725]
 transform = Transform3D(-0.65958047, -0.74447817, 0.1034693, -0.01303286, 0.14896628, 0.98875636, -0.751521, 0.65081584, -0.10795793, -0.13194865, 0, 0.114549324)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="24" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=2029199840]
 transform = Transform3D(-0.5230853, -0.84375787, 0.12022596, -0.01303286, 0.14896628, 0.98875636, -0.85218066, 0.51563704, -0.088918656, -0.14940962, 0, 0.09060221)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="25" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=137321786]
 transform = Transform3D(-0.3715418, -0.91876435, 0.13352396, -0.01303286, 0.14896628, 0.98875636, -0.92832476, 0.36562416, -0.06732133, -0.16257235, 0, 0.0640486)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="26" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=454214773]
 transform = Transform3D(-0.20931017, -0.9673396, 0.14298068, -0.01303286, 0.14896628, 0.98875636, -0.9777624, 0.20509334, -0.04378736, -0.17105816, 0, 0.03565251)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="27" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1117712478]
 transform = Transform3D(-0.04105658, -0.98808616, 0.14832415, -0.01303286, 0.14896628, 0.98875636, -0.99907184, 0.038661852, -0.018993635, -0.17462295, 0, 0.0062306765)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="28" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=923178466]
 transform = Transform3D(0.12837814, -0.98040736, 0.14940058, -0.01303286, 0.14896628, 0.98875636, -0.99163973, -0.12888183, 0.0063465033, -0.17316416, 0, -0.023370406)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="29" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1837700053]
 transform = Transform3D(0.29411918, -0.944524, 0.14617902, -0.01303286, 0.14896628, 0.98875636, -0.9556799, -0.29271734, 0.031503994, -0.16672374, 0, -0.052299082)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="30" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1817579005]
 transform = Transform3D(0.45139942, -0.88146836, 0.13875216, -0.01303286, 0.14896628, 0.98875636, -0.8922269, -0.44813237, 0.05575524, -0.15548696, 0, -0.07972328)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="31" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1049469613]
 transform = Transform3D(0.5956933, -0.79305464, 0.12733369, -0.01303286, 0.14896628, 0.98875636, -0.8031063, -0.5906551, 0.07840245, -0.13977715, 0, -0.10485393)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="32" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=782331439]
 transform = Transform3D(0.7228505, -0.6818259, 0.112252004, -0.01303286, 0.14896628, 0.98875636, -0.69088155, -0.716186, 0.098794214, -0.12004617, 0, -0.12696818)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="33" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=372899654]
 transform = Transform3D(0.82921267, -0.5509823, 0.09394103, -0.01303286, 0.14896628, 0.98875636, -0.55878127, -0.8211136, 0.11634385, -0.09686166, 0, -0.14542978)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="34" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=2015350042]
 transform = Transform3D(0.91171956, -0.40428826, 0.07292761, -0.01303286, 0.14896628, 0.98875636, -0.41060638, -0.902419, 0.13054645, -0.07089068, 0, -0.15970758)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="35" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1043820564]
 transform = Transform3D(0.9679982, -0.24596325, 0.04981613, -0.01303286, 0.14896628, 0.98875636, -0.25061864, -0.9577636, 0.14099349, -0.042880245, 0, -0.16939092)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="36" type="Label3D" parent="left_cover/Roulette/Labels" unique_id=1443084942]
 transform = Transform3D(0.99642915, -0.080562726, 0.025271595, -0.01303286, 0.14896628, 0.98875636, -0.083421536, -0.985555, 0.14738439, -0.013636291, 0, -0.17420118)
+double_sided = false
 text = "-"
 font_size = 4
 
 [node name="roulette_ball" type="MeshInstance3D" parent="left_cover" unique_id=1421758351]
-physics_interpolation_mode = 1
+physics_interpolation_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1497431, -0.038038604, -1.6419201)
 mesh = ExtResource("7_jx2r3")
 surface_material_override/0 = SubResource("StandardMaterial3D_d1tnm")
+
+[node name="Line2D" type="Line2D" parent="left_cover/roulette_ball" unique_id=541726854]
+physics_interpolation_mode = 2
+points = PackedVector2Array(0, 0, 0, 300)
+width = 15.0
+width_curve = SubResource("Curve_qlk6g")
+gradient = SubResource("Gradient_7qfsm")
+joint_mode = 2
+begin_cap_mode = 2
+script = ExtResource("12_7qfsm")
+max_distance_3d = 0.03
+min_distance_3d = 0.0
+curve_resolution = 6
+base_width = 0.003
+point_lifetime = 0.2
+ignore_drag = true
 
 [node name="roulette_ball_origin" type="Node3D" parent="left_cover" unique_id=1709778178]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1497431, -0.038038604, -1.6419201)
@@ -816,6 +953,7 @@ mesh = ExtResource("11_nq47p")
 
 [node name="Label3D" type="Label3D" parent="left_cover/RerollButton/MeshInstance3D" unique_id=1480586477]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.004503131, 0.016467407, 0.007825613)
+double_sided = false
 text = "Reroll"
 font_size = 18
 
@@ -834,6 +972,7 @@ mesh = ExtResource("11_nq47p")
 
 [node name="Label3D" type="Label3D" parent="left_cover/FinishMoveButton/MeshInstance3D" unique_id=1443492601]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.004503131, 0.016467407, 0.012253761)
+double_sided = false
 text = "book_btn_Attack"
 font_size = 15
 
@@ -899,8 +1038,69 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08930689, -1.843952)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08930689, -1.5114887)
 
 [node name="BallDescription" parent="bottom_cover" unique_id=313159008 instance=ExtResource("19_8qbf8")]
-transform = Transform3D(0.575, 0, 0, 0, 0.575, 0, 0, 0, 0.575, 0.6313158, 0.1811561, -1.042273)
+transform = Transform3D(0.575, 0, 0, 0, 0.575, 0, 0, 0, 0.575, 0.6313158, 0.1811561, -2.2312908)
 visible = false
+
+[node name="StaticBody3D" type="StaticBody3D" parent="bottom_cover" unique_id=232670985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.1378474)
+script = ExtResource("21_u3217")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="bottom_cover/StaticBody3D" unique_id=1666689346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016661242, 0)
+material_override = SubResource("StandardMaterial3D_u3217")
+mesh = SubResource("SphereMesh_7qfsm")
+
+[node name="Label3D" type="Label3D" parent="bottom_cover/StaticBody3D" unique_id=1953252362]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 7.972121e-06, 0.021695286, 0.014166713)
+double_sided = false
+modulate = Color(0.972549, 0.015686275, 0.5137255, 1)
+text = "0"
+font_size = 20
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bottom_cover/StaticBody3D" unique_id=2100046812]
+shape = SubResource("SphereShape3D_2w6kk")
+
+[node name="Control" type="Control" parent="bottom_cover/StaticBody3D" unique_id=785786962]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="PanelContainer" parent="bottom_cover/StaticBody3D/Control" unique_id=1196935909]
+layout_mode = 1
+offset_left = -124.0
+offset_top = 75.0
+offset_right = 124.0
+offset_bottom = 213.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ggoqw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="bottom_cover/StaticBody3D/Control/Panel" unique_id=890970750]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="bottom_cover/StaticBody3D/Control/Panel/VBoxContainer" unique_id=692892043]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="bottom_cover/StaticBody3D/Control/Panel/VBoxContainer/VBoxContainer" unique_id=851590084]
+layout_mode = 2
+
+[node name="ball_aura" parent="bottom_cover/StaticBody3D/Control/Panel/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=398587774 instance=ExtResource("40_78p7w")]
+layout_mode = 2
+
+[node name="ball_aura2" type="ColorRect" parent="bottom_cover/StaticBody3D/Control/Panel/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1558810673]
+material = ExtResource("41_u3217")
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="ball_texture" type="ColorRect" parent="bottom_cover/StaticBody3D/Control/Panel/VBoxContainer/VBoxContainer/HBoxContainer/ball_aura2" unique_id=1875114366]
+material = SubResource("ShaderMaterial_nrq1u")
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="bottom_cover/StaticBody3D/Control/Panel/VBoxContainer/VBoxContainer" unique_id=881340203]
+layout_mode = 2
 
 [node name="right_cover" type="MeshInstance3D" parent="." unique_id=21736364]
 material_override = ExtResource("2_padf7")
@@ -994,187 +1194,224 @@ shape = SubResource("BoxShape3D_khsg3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.555, 0, -0.037)
 multimesh = SubResource("MultiMesh_ib2bx")
 script = ExtResource("12_ve5xc")
+prebake_label_preview = true
 
 [node name="Labels" type="Node3D" parent="right_cover/BetTable" unique_id=320377223]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.021, 0)
 
 [node name="1" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=726275258]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.765, 0, -1.796)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="2" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=777644761]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.984, 0, -1.796)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="3" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=856715163]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.207, 0, -1.796)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="4" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=256052734]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.765, 0, -1.659)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="5" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=550519155]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.984, 0, -1.659)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="6" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=533167923]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.207, 0, -1.659)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="7" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1377745844]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.765, 0, -1.527)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="8" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1758299476]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.984, 0, -1.527)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="9" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1079106779]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.207, 0, -1.527)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="10" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=451709426]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.765, 0, -1.395)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="11" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1154018798]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.984, 0, -1.395)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="12" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1806502444]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.207, 0, -1.395)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="13" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1725546233]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.765, 0, -1.258)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="14" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=347001163]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.984, 0, -1.258)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="15" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1167139148]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.207, 0, -1.258)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="16" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=916940229]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.765, 0, -1.121)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="17" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=613949943]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.984, 0, -1.121)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="18" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1480885197]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.207, 0, -1.121)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="19" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1072601268]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.765, 0, -0.989)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="20" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=852288024]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.984, 0, -0.989)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="21" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1754601324]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.207, 0, -0.989)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="22" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=752005754]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.765, 0, -0.852)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="23" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=743017505]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.984, 0, -0.852)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="24" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1232339897]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.207, 0, -0.852)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="25" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=32444409]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.765, 0, -0.72)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="26" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1584624260]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.984, 0, -0.72)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="27" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1602582877]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.207, 0, -0.72)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="28" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1489768139]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.765, 0, -0.583)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="29" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1699494235]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.984, 0, -0.583)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="30" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=229201079]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.207, 0, -0.583)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="31" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=442773813]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.765, 0, -0.446)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="32" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=382800706]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.984, 0, -0.446)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="33" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=103918067]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.207, 0, -0.446)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="34" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=699432906]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.765, 0, -0.30857754)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="35" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=2042426954]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.984, 0, -0.30857754)
+double_sided = false
 text = "1"
 font_size = 16
 
 [node name="36" type="Label3D" parent="right_cover/BetTable/Labels" unique_id=1138436426]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.207, 0, -0.30857754)
+double_sided = false
 text = "1"
 font_size = 16
 
@@ -1218,7 +1455,7 @@ surface_material_override/0 = ExtResource("17_mpnxt")
 [node name="2nd12" type="MeshInstance3D" parent="right_cover/BetTable/Table_Groups" unique_id=1125264329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53478295, 0.019628678, -1.0683588)
 mesh = SubResource("ArrayMesh_m8isu")
-surface_material_override/0 = ExtResource("17_mpnxt")
+surface_material_override/0 = ExtResource("30_ac6gq")
 
 [node name="3rd12" type="MeshInstance3D" parent="right_cover/BetTable/Table_Groups" unique_id=1793947782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53478295, 0.01962868, -0.5228746)
@@ -1249,19 +1486,25 @@ surface_material_override/0 = ExtResource("17_mpnxt")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0016775131, 0)
 
 [node name="1-18" type="Label3D" parent="right_cover/BetTable/GroupLabels" unique_id=1858853290]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.30724472, 0.019628678, -1.7254198)
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.30724472, 0.019628678, -1.7984345)
+double_sided = false
 modulate = Color(0.61960787, 0.6313726, 0.36862746, 1)
-text = "1-18"
+text = "1-18   even                      odd   19-36"
 font_size = 15
+horizontal_alignment = 0
 
 [node name="even" type="Label3D" parent="right_cover/BetTable/GroupLabels" unique_id=1210978114]
 transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.3057675, 0.019628678, -1.4774718)
+visible = false
+double_sided = false
 modulate = Color(0.61960787, 0.6313726, 0.36862746, 1)
 text = "even"
 font_size = 18
 
 [node name="odd" type="Label3D" parent="right_cover/BetTable/GroupLabels" unique_id=798466484]
 transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.3036088, 0.019628678, -0.6668561)
+visible = false
+double_sided = false
 modulate = Color(0.61960787, 0.6313726, 0.36862746, 1)
 text = "odd
 "
@@ -1269,12 +1512,15 @@ font_size = 18
 
 [node name="19-36" type="Label3D" parent="right_cover/BetTable/GroupLabels" unique_id=711707014]
 transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.30660036, 0.019628676, -0.3989244)
+visible = false
+double_sided = false
 modulate = Color(0.61960787, 0.6313726, 0.36862746, 1)
 text = "19-36"
 font_size = 15
 
 [node name="1st12" type="Label3D" parent="right_cover/BetTable/GroupLabels" unique_id=1372483297]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.52463776, 0.019628678, -1.0698401)
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.52463776, 0.018131856, -1.0698401)
+double_sided = false
 modulate = Color(0.61960787, 0.6313726, 0.36862746, 1)
 text = "1st 12      2nd 12      3rd 12"
 font_size = 20
@@ -1282,6 +1528,7 @@ font_size = 20
 [node name="2nd12" type="Label3D" parent="right_cover/BetTable/GroupLabels" unique_id=88617438]
 transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.52463776, 0.019628678, -1.0683588)
 visible = false
+double_sided = false
 modulate = Color(0.61960787, 0.6313726, 0.36862746, 1)
 text = "2nd 2"
 font_size = 20
@@ -1289,24 +1536,31 @@ font_size = 20
 [node name="3rd12" type="Label3D" parent="right_cover/BetTable/GroupLabels" unique_id=949419808]
 transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, 0.52463776, 0.01962868, -0.5228746)
 visible = false
+double_sided = false
 modulate = Color(0.61960787, 0.6313726, 0.36862746, 1)
 text = "3rd 12"
 font_size = 20
 
 [node name="2to11" type="Label3D" parent="right_cover/BetTable/GroupLabels" unique_id=758221063]
-transform = Transform3D(1, -3.02657e-08, -1.3229558e-15, 0, -4.371139e-08, 1, -3.02657e-08, -1, -4.371139e-08, 0.76641774, 0.019628678, -0.18731022)
+transform = Transform3D(1, -3.02657e-08, -1.3229558e-15, 0, -4.371139e-08, 1, -3.02657e-08, -1, -4.371139e-08, 0.68304616, 0.019628678, -0.17906128)
+double_sided = false
 modulate = Color(0.61960787, 0.6313726, 0.36862746, 1)
-text = "2 to 1"
-font_size = 11
+text = "2 to 1    2 to 1    2 to 1"
+font_size = 10
+horizontal_alignment = 0
 
 [node name="2to12" type="Label3D" parent="right_cover/BetTable/GroupLabels" unique_id=1013488245]
 transform = Transform3D(1, -3.02657e-08, -1.3229558e-15, 0, -4.371139e-08, 1, -3.02657e-08, -1, -4.371139e-08, 0.9840843, 0.019628678, -0.181947)
+visible = false
+double_sided = false
 modulate = Color(0.61960787, 0.6313726, 0.36862746, 1)
 text = "2 to 1"
 font_size = 11
 
 [node name="2to13" type="Label3D" parent="right_cover/BetTable/GroupLabels" unique_id=1200441652]
 transform = Transform3D(1, -3.02657e-08, -1.3229558e-15, 0, -4.371139e-08, 1, -3.02657e-08, -1, -4.371139e-08, 1.201751, 0.019628678, -0.18731022)
+visible = false
+double_sided = false
 modulate = Color(0.61960787, 0.6313726, 0.36862746, 1)
 text = "2 to 1"
 font_size = 11
@@ -1318,9 +1572,11 @@ text = "0
 font_size = 16
 
 [node name="outline" type="MeshInstance3D" parent="right_cover/BetTable" unique_id=2122481695]
-transform = Transform3D(1.005, 0, 0, 0, 1.005, 0, 0, 0, 1.005, 0.552558, 0.01014743, -0.030813158)
+transform = Transform3D(1.005, 0, 0, 0, 1.005, 0, 0, 0, 1.005, 0.5524802, 0.010150291, -0.03436619)
 material_override = ExtResource("19_khsg3")
 mesh = ExtResource("19_5lkav")
+
+[node name="bet_field_chart_position" type="Node3D" parent="right_cover/BetTable" unique_id=102724362]
 
 [node name="Temp" type="Node" parent="." unique_id=427208635]
 
@@ -1576,6 +1832,66 @@ fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Bet_Field_chart" type="Control" parent="Temp" unique_id=1460937965 node_paths=PackedStringArray("target")]
+visible = false
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("36_2w6kk")
+target = NodePath("../../right_cover/BetTable/bet_field_chart_position")
+
+[node name="Panel" type="PanelContainer" parent="Temp/Bet_Field_chart" unique_id=2115039023]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -236.0
+offset_top = -84.0
+offset_right = -36.0
+offset_bottom = 85.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_78p7w")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Temp/Bet_Field_chart/Panel" unique_id=1623009254]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Temp/Bet_Field_chart/Panel/VBoxContainer" unique_id=829965314]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.972549, 0.015686275, 0.5137255, 1)
+theme_override_font_sizes/font_size = 36
+text = "red lvl 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Desctiption" type="Label" parent="Temp/Bet_Field_chart/Panel/VBoxContainer" unique_id=1657908112]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25490198, 0.76862746, 0.2627451, 1)
+theme_override_font_sizes/font_size = 64
+text = "+2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Temp/Bet_Field_chart" unique_id=1227110848]
+visible = false
+layout_mode = 0
+offset_left = -77.0
+offset_top = 58.0
+offset_right = 78.0
+offset_bottom = 135.0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = ExtResource("37_eh1d0")
+theme_override_styles/pressed = ExtResource("38_0bnx2")
+theme_override_styles/hover = ExtResource("39_ucpi5")
+disabled = true
+text = "buy"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=917025914]
 libraries/ = SubResource("AnimationLibrary_8qbf8")

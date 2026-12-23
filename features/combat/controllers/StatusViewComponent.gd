@@ -37,6 +37,8 @@ func set_up(view_stats : StatsComponent)->void:
 	shield_label.text = str(int(round(displayed_shield)))
 	
 	stats.health_changed.connect(_update_health)
+	stats.health_added.connect(on_health_added)
+	stats.shield_added.connect(on_shield_added)
 
 	UiEventBus.deactivate_status_view_component.connect(deactivate)
 	UiEventBus.activate_status_view_component.connect(activate)
@@ -59,8 +61,12 @@ func _update_health() -> void:
 	health_progress_bar.max_value = stats.max_healt
 	
 	show_life_drop_animation()
-	
 
+func on_health_added(pv : int)->void:
+	displayed_health += pv
+func on_shield_added(shield : int)->void:
+	displayed_health += shield
+	
 func _show_damaged(damage: float) -> void:
 	damage_viewport.visible = true
 	
@@ -97,7 +103,7 @@ func _show_damaged(damage: float) -> void:
 func activate()->void:
 	health_label_text.visible = true
 	health_sprite_viewport.visible = true
-	
+
 	if displayed_shield > 0:
 		activate_shield_hud()
 	else:
@@ -132,7 +138,7 @@ func activate_shield_hud()->void:
 	
 func show_life_drop_animation() -> void:
 	activate()
-
+	
 	if health_tween:
 		health_tween.kill()
 

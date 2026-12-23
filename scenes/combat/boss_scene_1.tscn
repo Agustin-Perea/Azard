@@ -6,9 +6,11 @@
 [ext_resource type="Material" uid="uid://cg5xvxt06rwwx" path="res://resources/environment/test/escenario.tres" id="3_demr1"]
 [ext_resource type="Script" uid="uid://bkkwhauk12crs" path="res://features/camera/virtual_camera.gd" id="3_kirfs"]
 [ext_resource type="Script" uid="uid://drht1ab2f5obc" path="res://features/combat/controllers/turn_based_combat/combat_manager.gd" id="4_268x4"]
+[ext_resource type="PackedScene" uid="uid://bfwnmfio0kt73" path="res://resources/environment/test/TestEnvironment3.glb" id="4_dfuf6"]
 [ext_resource type="Script" uid="uid://c6dgp4x02muhi" path="res://scenes/combat/boss_scene_script.gd" id="4_kirfs"]
 [ext_resource type="Script" uid="uid://csm8gub18gp8g" path="res://scenes/combat/dialogue_box.gd" id="4_rwknv"]
 [ext_resource type="Script" uid="uid://cigvuflhblnyd" path="res://features/combat/controllers/combat state machine/combat_state_machine.gd" id="5_0yb2g"]
+[ext_resource type="PackedScene" uid="uid://pv4tkdlup8hf" path="res://resources/environment/test/TestEnvironmentEvent.glb" id="5_t37hw"]
 [ext_resource type="Script" uid="uid://co0yjyb6ah110" path="res://features/combat/controllers/combat state machine/combat_state.gd" id="6_demr1"]
 [ext_resource type="Script" uid="uid://qbivnun0epoi" path="res://features/combat/controllers/turn_based_combat/unit_group.gd" id="7_2hamy"]
 [ext_resource type="Material" uid="uid://byfutrut70f64" path="res://resources/materials/shaders/2D/portal.tres" id="8_demr1"]
@@ -99,6 +101,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13624775, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027, 4.381)
 material_override = ExtResource("3_demr1")
 
+[node name="TestEnvironment3" parent="Environment" unique_id=843306295 instance=ExtResource("4_dfuf6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 14.799358)
+visible = false
+
+[node name="TestEnvironmentEvent" parent="Environment" unique_id=32247054 instance=ExtResource("5_t37hw")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 14.735)
+visible = false
+
 [node name="CameraContainer" type="Node3D" parent="." unique_id=1252865407 node_paths=PackedStringArray("selected_camera")]
 script = ExtResource("2_rwknv")
 selected_camera = NodePath("CombatCameras/GolemTalk")
@@ -122,7 +132,7 @@ transform = Transform3D(-0.9486057, -0.31646043, -1.3832925e-08, 0, -4.371139e-0
 fov = 45.0
 
 [node name="EnemySelectCamera" type="Camera3D" parent="CameraContainer/CombatCameras" unique_id=1450840542]
-transform = Transform3D(-0.957, 0.295, -0.289, 0, 1, 0, 0.289, 0, -0.957, -1.58, 1.975, -1.619)
+transform = Transform3D(-0.9317892, 0.030845348, -0.36168706, 0, 0.99638325, 0.08497342, 0.36299998, 0.07917731, -0.92841905, -2.4347055, 1.975, -2.2001758)
 rotation_edit_mode = 2
 fov = 45.0
 

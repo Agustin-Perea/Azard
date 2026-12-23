@@ -13,8 +13,6 @@ var master_seed: int = 627357
 var current_scene_path: String = Constants.MAP_SCENE_PATH
 
 
-
-
 var map_generator : MapGenerator
 
 var bet_field_definition: BetFieldsDefinition
@@ -111,14 +109,15 @@ func _ready():
 
 func reload():
 	#BookEventBus.reload.emit()
-	temp_scene_changed_value = -1
 	master_seed = randi() % 999999999 + 1
 	_rebuild_run_from_current_seed()
 
 func _rebuild_run_from_current_seed() -> void:
 	if economy_component != null:
 		economy_component.reload()
-
+	
+	temp_scene_changed_value = -1
+	max_reroll = 3
 	map_generator.on_reload()
 	
 	object_pool_database.set_seed(master_seed)
@@ -143,6 +142,10 @@ func _rebuild_run_from_current_seed() -> void:
 	load_from_definition()
 	
 	#balls.shuffle_balls()
+	
+	for condition in bet_field_groups.values():
+		condition.level = 1
+	
 	initialized.emit()
 	table_ready.emit()
 
@@ -225,6 +228,26 @@ func place_bet(field_id: int, chip_id: int) -> void:
 	# Registramos la relación
 	Bets[field_id].append(chip_id)
 	field_by_chip[chip_id] = field_id
+
+	# LÓGICA DE REORDENAMIENTO 
+	var ids_ordenados: Array = Bets.keys()
+	
+	ids_ordenados.sort_custom(func(a: int, b: int):
+		if a >= 37 and b < 37: return true
+		if b >= 37 and a < 37: return false
+		if a >= 37 and b >= 37: return a < b
+		return a > b
+	)
+	
+	# AQUÍ LA CORRECCIÓN: Definimos el tipo exacto Dictionary[int, Array]
+	var bets_ordenado: Dictionary[int, Array] = {}
+	
+	for id in ids_ordenados:
+		bets_ordenado[id] = Bets[id]
+	
+	# Ahora sí te va a dejar asignarlo sin romper nada
+	Bets = bets_ordenado
+
 
 	# Notificamos
 	bet_updated.emit(field_id, Bets[field_id])
